@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LandXML xmlns="http://www.landxml.org/schema/LandXML-1.2"
+         version="1.2" date="2026-08-17" time="14:22:00">
+  <Units>
+    <Metric linearUnit="meter" areaUnit="squareMeter" volumeUnit="cubicMeter" temperatureUnit="celsius" pressureUnit="milliBars" angularUnit="decimal degrees" directionUnit="decimal degrees"/>
+  </Units>
+  <Project name="RTE7-STA10-STA25"/>
+  <Application name="pyfieldprint sample" version="0.1"/>
+  <CgPoints>
+    <CgPoint name="101" desc="CP1">4783102.412 586214.771 132.442</CgPoint>
+    <CgPoint name="102" desc="BLDG-NE">4783115.008 586220.335 132.198</CgPoint>
+    <CgPoint name="103" desc="BLDG-SE">4783129.774 586221.559 132.041</CgPoint>
+    <CgPoint name="104" desc="CL-STA13+00">4783144.552 586222.720 131.902</CgPoint>
+    <CgPoint name="105" desc="CURB-L">4783159.317 586223.955 131.762</CgPoint>
+  </CgPoints>
+</LandXML>
