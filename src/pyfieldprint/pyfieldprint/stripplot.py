@@ -136,7 +136,8 @@ def render_strip_plot(
         size=14,
     )
     if o.orient == "north_up":
-        draw_text(bmp, (o.width_dots // 2, 4), "N ↑", size=14, anchor="mt")
+        # ASCII-only glyph so any bitmap font can render it.
+        draw_text(bmp, (o.width_dots // 2, 4), "N->", size=14, anchor="mt")
     draw_text(
         bmp,
         (o.width_dots - 4, 4),
