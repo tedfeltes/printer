@@ -29,8 +29,9 @@ public sealed class CurveApproximator
 
     public PolylineEntity ApproximateCircle(CircleEntity circle)
     {
-        return ApproximateArc(new ArcEntity(
+        var poly = ApproximateArc(new ArcEntity(
             circle.Center, circle.RadiusMm, 0, 360, true, circle.PenNumber));
+        return poly with { Closed = true };
     }
 
     public PolylineEntity ApproximateEllipse(EllipseEntity ellipse)

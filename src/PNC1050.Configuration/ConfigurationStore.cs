@@ -16,18 +16,49 @@ public sealed class DriverConfiguration
 
     public static string GetDefaultConfigPath()
     {
-        var root = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
-            "PNC1050");
+        var root = GetWritableDataRoot();
         Directory.CreateDirectory(root);
         return Path.Combine(root, "devices.json");
     }
 
     public static string GetDefaultLogDirectory() =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "PNC1050", "logs");
+        Path.Combine(GetWritableDataRoot(), "logs");
 
     public static string GetDefaultSpoolDirectory() =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "PNC1050", "spool");
+        Path.Combine(GetWritableDataRoot(), "spool");
+
+    /// <summary>
+    /// Prefer %ProgramData%\PNC1050 on Windows when writable; otherwise fall back to
+    /// LocalApplicationData (or ~/.local/share) so utilities work without elevation.
+    /// </summary>
+    public static string GetWritableDataRoot()
+    {
+        var candidates = new[]
+        {
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "PNC1050"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PNC1050"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".pnc1050")
+        };
+
+        foreach (var candidate in candidates)
+        {
+            if (string.IsNullOrWhiteSpace(candidate)) continue;
+            try
+            {
+                Directory.CreateDirectory(candidate);
+                var probe = Path.Combine(candidate, ".write-probe");
+                File.WriteAllText(probe, "ok");
+                File.Delete(probe);
+                return candidate;
+            }
+            catch
+            {
+                // try next
+            }
+        }
+
+        return Path.Combine(Path.GetTempPath(), "PNC1050");
+    }
 }
 
 public sealed class ConfigurationStore

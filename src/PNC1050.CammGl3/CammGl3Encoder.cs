@@ -14,7 +14,7 @@ public sealed class CammGl3Encoder : IPlotterMachine
 {
     private readonly StringBuilder _buffer = new();
     private bool _penDown;
-    private int _currentPen = 1;
+    private int _currentPen = -1;
 
     public string DeviceId { get; }
     public string DisplayName { get; }
@@ -30,7 +30,7 @@ public sealed class CammGl3Encoder : IPlotterMachine
     {
         _buffer.Clear();
         _penDown = false;
-        _currentPen = 1;
+        _currentPen = -1;
     }
 
     public void Initialize()
