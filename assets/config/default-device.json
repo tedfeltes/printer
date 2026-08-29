@@ -29,7 +29,8 @@
       "curveToleranceMm": 0.01,
       "defaultToolSpeedCmPerSec": 10,
       "cammGlMode": "Mode2",
-      "enableLogging": true
+      "enableLogging": true,
+      "penSortMode": "ByNumber"
     }
   ]
 }

@@ -30,6 +30,12 @@ public sealed class DeviceProfile
     public bool EnableLogging { get; set; } = true;
     public int TransmissionChunkBytes { get; set; } = 256;
     public int TransmissionTimeoutMs { get; set; } = 3000;
+
+    /// <summary>
+    /// Regroup geometry by pen before CAMM encoding (default: pens 1→8)
+    /// so the operator changes pens once per pen instead of interleaved.
+    /// </summary>
+    public PenSortMode PenSortMode { get; set; } = PenSortMode.ByNumber;
 }
 
 public sealed class PaperSizeDto

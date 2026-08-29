@@ -2,6 +2,7 @@
 using PNC1050.Configuration;
 using PNC1050.Core;
 using PNC1050.Logging;
+using PNC1050.Pens;
 using PNC1050.Serial;
 
 Console.WriteLine("PNC-1050 Driver Configuration");
@@ -143,8 +144,13 @@ while (true)
             Console.WriteLine($"Curve tolerance mm: {device.CurveToleranceMm}");
             Console.WriteLine($"Chunk bytes: {device.TransmissionChunkBytes}");
             Console.WriteLine($"Timeout ms: {device.TransmissionTimeoutMs}");
+            Console.WriteLine($"Pen sort: {device.PenSortMode} (0=None 1=ByNumber 2=ByTotalLength)");
             Console.Write($"Curve tolerance [{device.CurveToleranceMm}]: ");
             if (double.TryParse(Console.ReadLine(), out var tol)) device.CurveToleranceMm = tol;
+            Console.Write($"Pen sort mode [{(int)device.PenSortMode}]: ");
+            if (int.TryParse(Console.ReadLine(), out var sortMode) &&
+                Enum.IsDefined(typeof(PenSortMode), sortMode))
+                device.PenSortMode = (PenSortMode)sortMode;
             break;
 
         case "8":

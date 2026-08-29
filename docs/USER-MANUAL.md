@@ -37,6 +37,24 @@ PLOT EXTENT EXCEEDS PNC-1050 PRINTABLE AREA.
 
 Choose Scale to Fit, Continue, or Cancel (spooler job options / future UI).
 
+## Pen sorting (fewer pen changes)
+
+By default the spooler **groups all geometry by pen** before sending CAMM-GL:
+
+1. All Pen 1 vectors  
+2. All Pen 2 vectors  
+3. … through Pen 8  
+
+So with **P-CHANGE = EFFECT** on the plotter, you typically change pens **once per pen**, not every time colors alternate in the drawing.
+
+In **Advanced** settings (`Pen sort mode`):
+
+| Mode | Behavior |
+|------|----------|
+| `ByNumber` (default) | Pens 1 → 8 |
+| `ByTotalLength` | Longest pen group first |
+| `None` | Keep Civil 3D / plot order (more interleaved `SP` prompts) |
+
 ## Multiple machines
 
 Create separate profiles (e.g. “PNC-1050 - Office” on COM5, “PNC-1050 - Shop” on COM7) each with its own calibration and pens.

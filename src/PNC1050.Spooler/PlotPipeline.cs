@@ -17,7 +17,7 @@ using PNC1050.Transform;
 
 /// <summary>
 /// End-to-end vector plotting pipeline:
-/// Autodesk HP-GL → Geometry → Transform/Calibration → CAMM-GL III → Serial.
+/// Autodesk HP-GL → Geometry → Transform/Calibration → Pen sort → CAMM-GL III → Serial.
 /// </summary>
 public sealed class PlotPipeline
 {
@@ -128,8 +128,18 @@ public sealed class PlotPipeline
                 }
             }
 
+            // Pen sort before CAMM encoding: all pen-1 vectors, then pen-2, …
+            var penSorted = PenSorter.Sort(transformed, device.PenSortMode);
+            if (device.PenSortMode != PenSortMode.None)
+            {
+                var summary = PenSorter.Summarize(penSorted);
+                _logger.Info($"Pen sort mode: {device.PenSortMode}");
+                foreach (var g in summary)
+                    _logger.Info($"  Pen {g.PenNumber}: {g.EntityCount} entities, {g.TotalLengthMm:F1} mm path");
+            }
+
             var converter = new GeometryToMachine { CurveToleranceMm = device.CurveToleranceMm };
-            var bodyCommands = converter.Convert(transformed)
+            var bodyCommands = converter.Convert(penSorted)
                 .Where(c => c is not InitializeCommand and not TerminateCommand)
                 .ToList();
 
@@ -143,7 +153,7 @@ public sealed class PlotPipeline
             job.EstimatedPlotBytes = Encoding.ASCII.GetByteCount(camm);
             _logger.Info($"Converted to CAMM-GL III: {job.EstimatedPlotBytes} bytes, {job.VectorCount} vectors");
 
-            var previewSvg = PlotPreviewBuilder.BuildSvg(transformed, paper);
+            var previewSvg = PlotPreviewBuilder.BuildSvg(penSorted, paper);
             var previewPath = Path.ChangeExtension(plotFilePath, ".preview.svg");
             await File.WriteAllTextAsync(previewPath, previewSvg, cancellationToken).ConfigureAwait(false);
 

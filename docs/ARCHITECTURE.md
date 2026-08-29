@@ -43,7 +43,7 @@ Windows 11 requires signed kernel drivers. A specialized vector plotter does not
 | Geometry | Lines, polylines, arcs, circles, hatch, bounds |
 | Transform | Scale/rotate/mirror/offset (testable independently) |
 | Calibration | Measured→factor calculation, pattern |
-| Pens | Color/lineweight → pen 1–8 |
+| Pens | Color/lineweight → pen 1–8; **pen sort** before encode |
 | Paper | Letter/Legal/11×17/custom, printable area |
 | MachineAbstraction | Protocol-independent commands |
 | CammGl3 | Documented Mode 2 encoder + ESC. device control |
