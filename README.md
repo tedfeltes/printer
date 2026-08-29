@@ -1,1 +1,30 @@
-# printer
+# PNC-1050 Windows 11 Native Plotting Driver
+
+Proprietary Windows 11 vector plotting solution for the **Roland PNC-1050**, integrated with **Autodesk Civil 3D 2026** / **AutoCAD 2026**.
+
+```
+Civil 3D 2026 → Plot → PNC-1050 → Driver → USB-to-RS-232C → Physical pen plot
+```
+
+No manual DWG/PLT editing, DOS, VMs, or third-party Roland apps required.
+
+## Quick start (developers)
+
+```bash
+dotnet build PNC1050Driver.sln -c Release
+dotnet test  PNC1050Driver.sln -c Release
+dotnet run --project src/PNC1050.Spooler -- --plot assets/test-drawings/PNC_TEST_01.plt --paper 11x17 --dry-run
+```
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [CAMM-GL III protocol](docs/CAMM-GL3-PROTOCOL.md)
+- [User manual](docs/USER-MANUAL.md)
+- [Installation](docs/INSTALLATION.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Developer guide](docs/DEVELOPER.md)
+
+## Acceptance target
+
+Clean Windows 11 PC → install → configure COM → Civil 3D selects **PNC-1050** + **PNC-1050.ctb** + **11×17** → Plot → calibrated physical output.

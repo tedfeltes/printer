@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PNC1050.Calibration\PNC1050.Calibration.csproj" />
+    <ProjectReference Include="..\PNC1050.Configuration\PNC1050.Configuration.csproj" />
+    <ProjectReference Include="..\PNC1050.CammGl3\PNC1050.CammGl3.csproj" />
+    <ProjectReference Include="..\PNC1050.Serial\PNC1050.Serial.csproj" />
+    <ProjectReference Include="..\PNC1050.Geometry\PNC1050.Geometry.csproj" />
+    <ProjectReference Include="..\PNC1050.MachineAbstraction\PNC1050.MachineAbstraction.csproj" />
+    <ProjectReference Include="..\PNC1050.Logging\PNC1050.Logging.csproj" />
+    <ProjectReference Include="..\PNC1050.Core\PNC1050.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

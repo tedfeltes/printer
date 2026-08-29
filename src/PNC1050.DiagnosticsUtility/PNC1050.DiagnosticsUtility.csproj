@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PNC1050.Diagnostics\PNC1050.Diagnostics.csproj" />
+    <ProjectReference Include="..\PNC1050.Serial\PNC1050.Serial.csproj" />
+    <ProjectReference Include="..\PNC1050.Configuration\PNC1050.Configuration.csproj" />
+    <ProjectReference Include="..\PNC1050.Logging\PNC1050.Logging.csproj" />
+    <ProjectReference Include="..\PNC1050.Core\PNC1050.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PNC1050.Core\PNC1050.Core.csproj" />
+    <ProjectReference Include="..\PNC1050.MachineAbstraction\PNC1050.MachineAbstraction.csproj" />
+    <ProjectReference Include="..\PNC1050.Geometry\PNC1050.Geometry.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

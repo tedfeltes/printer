@@ -1,0 +1,3 @@
+PNC-1050 CTB PLACEHOLDER
+Replace this file with the binary CTB exported from Autodesk Plot Style Table Editor
+using assets/ctb/PNC-1050.ctb.map.json before building the production installer MSI.

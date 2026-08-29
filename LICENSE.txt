@@ -1,0 +1,7 @@
+Copyright (c) 2026 PNC-1050 Windows 11 Native Plotting Driver contributors.
+
+PROPRIETARY — All rights reserved.
+
+This software is provided for use with Roland PNC-1050 hardware owned by the licensee.
+CAMM-GL III command definitions are documented by Roland DG Corporation in the
+PNC-1050 User's Manual; this software implements those documented interfaces.

@@ -1,0 +1,28 @@
+PNC-1050.pc3 — Autodesk plotter configuration
+=============================================
+
+Architecture (Windows 11, no unsigned kernel driver):
+
+  Civil 3D 2026 Plot
+       ↓
+  PNC-1050.pc3  (HP-GL/2 vector plotter model, plot to file)
+       ↓
+  %ProgramData%\PNC1050\spool\*.plt
+       ↓
+  PNC1050.Spooler (--watch)
+       ↓
+  Vector parse → transform → CAMM-GL III Mode 2 → RS-232C COM port
+       ↓
+  PNC-1050
+
+How to create PNC-1050.pc3 on a Civil 3D 2026 workstation:
+
+1. Start PNC1050.Spooler --watch (creates spool folder).
+2. In Civil 3D: Add-A-Plotter Wizard.
+3. My Computer → HP-GL/2 Device (or Autodesk HPGL) → produce vector output.
+4. Plot to File = Yes, default path = %ProgramData%\PNC1050\spool\
+5. Paper sizes: Letter, Legal, 11x17 (ANSI B), custom within 335 mm × 24998 mm.
+6. Save as PNC-1050.pc3 in the Plotters folder.
+7. The installer copies PNC-1050.pc3 into detected Autodesk Plotters directories.
+
+The companion spooler preserves vector geometry end-to-end (no rasterization).
