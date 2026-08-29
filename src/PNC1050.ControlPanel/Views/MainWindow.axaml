@@ -1,0 +1,364 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:PNC1050.ControlPanel.ViewModels"
+        xmlns:pens="using:PNC1050.Pens"
+        xmlns:serial="using:PNC1050.Serial"
+        x:Class="PNC1050.ControlPanel.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Width="780" Height="560"
+        MinWidth="640" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        WindowDecorations="None"
+        Background="#008080"
+        Icon="/Assets/Icons/app32.png"
+        Title="{Binding CaptionText}">
+
+  <Window.Styles>
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="Padding" Value="10,4"/>
+    </Style>
+  </Window.Styles>
+
+  <!-- Desktop teal frame with classic raised client area -->
+  <Border Margin="4" Background="#C0C0C0" BorderBrush="#000000" BorderThickness="1">
+    <Panel>
+      <Border BorderBrush="#FFFFFF" BorderThickness="2,2,0,0" IsHitTestVisible="False"/>
+      <Border BorderBrush="#808080" BorderThickness="0,0,2,2" IsHitTestVisible="False"/>
+
+      <DockPanel Margin="3">
+        <!-- Custom Win95 title bar -->
+        <Border x:Name="TitleBar" DockPanel.Dock="Top" Background="#000080" Height="22"
+                PointerPressed="OnTitleBarPointerPressed">
+          <DockPanel>
+            <Image Source="avares://PNC1050.ControlPanel/Assets/Icons/app16.png"
+                   Width="16" Height="16" Margin="3,0,4,0" DockPanel.Dock="Left"
+                   RenderOptions.BitmapInterpolationMode="None"/>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Spacing="2" Margin="0,2,2,2">
+              <Button Width="16" Height="14" Padding="0" FontSize="9" Content="_"
+                      Click="OnMinimizeClick" Classes="win95"/>
+              <Button Width="16" Height="14" Padding="0" FontSize="9" Content="□"
+                      Click="OnMaximizeClick" Classes="win95"/>
+              <Button Width="16" Height="14" Padding="0" FontSize="9" Content="X"
+                      Click="OnCloseClick" Classes="win95"/>
+            </StackPanel>
+            <TextBlock Text="{Binding CaptionText}" Foreground="White"
+                       FontWeight="Bold" FontSize="11" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"/>
+          </DockPanel>
+        </Border>
+
+        <!-- Menu -->
+        <Menu DockPanel.Dock="Top" Background="#C0C0C0" FontSize="11" Padding="2,0">
+          <MenuItem Header="_File">
+            <MenuItem Header="_Save Configuration" Command="{Binding SaveCommand}"
+                      InputGesture="Ctrl+S"/>
+            <Separator/>
+            <MenuItem Header="E_xit" Click="OnCloseClick"/>
+          </MenuItem>
+          <MenuItem Header="_Device">
+            <MenuItem Header="_Add Device…" Command="{Binding AddDeviceCommand}"/>
+            <MenuItem Header="_Refresh COM Ports" Command="{Binding RefreshPortsCommand}"/>
+            <MenuItem Header="_Test Connection" Command="{Binding TestConnectionCommand}"/>
+          </MenuItem>
+          <MenuItem Header="_Queue">
+            <MenuItem Header="_Simulate Job" Command="{Binding SimulateQueuedJobCommand}"/>
+            <MenuItem Header="_Clear View" Command="{Binding ClearQueueCommand}"/>
+          </MenuItem>
+          <MenuItem Header="_Help">
+            <MenuItem Header="_About PNC-1050…" Click="OnAboutClick"/>
+          </MenuItem>
+        </Menu>
+
+        <!-- Toolbar -->
+        <Border DockPanel.Dock="Top" Background="#C0C0C0" Padding="3,2" Margin="0,0,0,2">
+          <StackPanel Orientation="Horizontal" Spacing="4">
+            <Button Classes="win95" Command="{Binding SaveCommand}" ToolTip.Tip="Save">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <Image Source="avares://PNC1050.ControlPanel/Assets/Icons/save16.png" Width="16" Height="16"
+                       RenderOptions.BitmapInterpolationMode="None"/>
+                <TextBlock Text="Save" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+            <Button Classes="win95" Command="{Binding TestConnectionCommand}" ToolTip.Tip="Test Connection">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <Image Source="avares://PNC1050.ControlPanel/Assets/Icons/test16.png" Width="16" Height="16"
+                       RenderOptions.BitmapInterpolationMode="None"/>
+                <TextBlock Text="Test" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+            <Button Classes="win95" Command="{Binding RefreshPortsCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <Image Source="avares://PNC1050.ControlPanel/Assets/Icons/com16.png" Width="16" Height="16"
+                       RenderOptions.BitmapInterpolationMode="None"/>
+                <TextBlock Text="Ports" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+            <Button Classes="win95" Command="{Binding GenerateCalibrationPatternCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <Image Source="avares://PNC1050.ControlPanel/Assets/Icons/cal16.png" Width="16" Height="16"
+                       RenderOptions.BitmapInterpolationMode="None"/>
+                <TextBlock Text="Calibrate" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+            <Button Classes="win95" Command="{Binding SimulateQueuedJobCommand}">
+              <StackPanel Orientation="Horizontal" Spacing="4">
+                <Image Source="avares://PNC1050.ControlPanel/Assets/Icons/queue16.png" Width="16" Height="16"
+                       RenderOptions.BitmapInterpolationMode="None"/>
+                <TextBlock Text="Queue" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+            <Border Width="1" Background="#808080" Margin="6,2"/>
+            <Border Width="1" Background="#FFFFFF" Margin="0,2,6,2"/>
+            <Ellipse Width="12" Height="12" Fill="{Binding LedColor}" Stroke="#000000" StrokeThickness="1"
+                     VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" Margin="6,0,0,0"
+                       FontSize="11" TextTrimming="CharacterEllipsis" MaxWidth="320"/>
+          </StackPanel>
+        </Border>
+
+        <!-- Status bar -->
+        <Border DockPanel.Dock="Bottom" Background="#C0C0C0" Padding="0,2" Margin="0,2,0,0">
+          <Grid ColumnDefinitions="*,90,70">
+            <Border Grid.Column="0" Margin="0,0,2,0">
+              <Panel>
+                <Border BorderBrush="#808080" BorderThickness="1,1,0,0"/>
+                <Border BorderBrush="#FFFFFF" BorderThickness="0,0,1,1"/>
+                <TextBlock Text="{Binding StatusText}" Margin="4,1" FontSize="11"
+                           TextTrimming="CharacterEllipsis"/>
+              </Panel>
+            </Border>
+            <Border Grid.Column="1" Margin="0,0,2,0">
+              <Panel>
+                <Border BorderBrush="#808080" BorderThickness="1,1,0,0"/>
+                <Border BorderBrush="#FFFFFF" BorderThickness="0,0,1,1"/>
+                <TextBlock Text="CAPS" Margin="4,1" FontSize="11" Foreground="#808080"
+                           HorizontalAlignment="Center"/>
+              </Panel>
+            </Border>
+            <Border Grid.Column="2">
+              <Panel>
+                <Border BorderBrush="#808080" BorderThickness="1,1,0,0"/>
+                <Border BorderBrush="#FFFFFF" BorderThickness="0,0,1,1"/>
+                <TextBlock Text="{Binding ClockText}" Margin="4,1" FontSize="11"
+                           HorizontalAlignment="Center"/>
+              </Panel>
+            </Border>
+          </Grid>
+        </Border>
+
+        <!-- Client tabs -->
+        <TabControl Classes="win95" SelectedIndex="{Binding SelectedTabIndex}">
+          <!-- GENERAL -->
+          <TabItem Header="General">
+            <Border Classes="win95-group">
+              <StackPanel Spacing="8">
+                <TextBlock Text="Device" FontWeight="Bold"/>
+                <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto" Margin="8,0">
+                  <TextBlock Grid.Row="0" Text="Active device:" Classes="win95-label"/>
+                  <ComboBox Grid.Row="0" Grid.Column="1" Classes="win95"
+                            ItemsSource="{Binding Devices}"
+                            SelectedItem="{Binding ActiveDevice}"
+                            MinHeight="22">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate>
+                        <TextBlock Text="{Binding DisplayName}"/>
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                  <TextBlock Grid.Row="1" Text="Display name:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <TextBox Grid.Row="1" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
+                           Text="{Binding ActiveDevice.DisplayName}"/>
+                  <TextBlock Grid.Row="2" Text="Model:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <TextBox Grid.Row="2" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
+                           Text="{Binding ActiveDevice.Model}" IsReadOnly="True"/>
+                  <TextBlock Grid.Row="3" Text="Connection:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <TextBlock Grid.Row="3" Grid.Column="1" Text="USB-to-RS-232C (COM port)" Margin="0,6,0,0"/>
+                </Grid>
+                <Button Classes="win95" Content="Add Device…" Command="{Binding AddDeviceCommand}"
+                        HorizontalAlignment="Left" Margin="8,8,0,0"/>
+              </StackPanel>
+            </Border>
+          </TabItem>
+
+          <!-- COMMUNICATION -->
+          <TabItem Header="Communication">
+            <Border Classes="win95-group">
+              <StackPanel Spacing="8">
+                <TextBlock Text="PNC-1050 Connection" FontWeight="Bold"/>
+                <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="8,0">
+                  <TextBlock Text="COM Port:" Classes="win95-label"/>
+                  <DockPanel Grid.Column="1">
+                    <Button DockPanel.Dock="Right" Classes="win95" Content="Refresh"
+                            Command="{Binding RefreshPortsCommand}" Margin="4,0,0,0"/>
+                    <ComboBox Classes="win95" ItemsSource="{Binding AvailablePorts}"
+                              SelectedItem="{Binding ActiveDevice.Serial.PortName}"
+                              IsEditable="True" HorizontalAlignment="Stretch"/>
+                  </DockPanel>
+                  <TextBlock Grid.Row="1" Text="Baud:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <TextBox Grid.Row="1" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
+                           Text="{Binding ActiveDevice.Serial.BaudRate}"/>
+                  <TextBlock Grid.Row="2" Text="Data / Parity / Stop:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <TextBlock Grid.Row="2" Grid.Column="1" Text="8 / None / 1" Margin="0,6,0,0"/>
+                  <TextBlock Grid.Row="3" Text="Flow Control:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <ComboBox Grid.Row="3" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
+                            ItemsSource="{Binding FlowModes}"
+                            SelectedItem="{Binding ActiveDevice.Serial.FlowControl}"/>
+                  <TextBlock Grid.Row="4" Text="Result:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <TextBox Grid.Row="4" Grid.Column="1" Classes="win95" Margin="0,6,0,0" Height="60"
+                           Text="{Binding ConnectionResult}" IsReadOnly="True" TextWrapping="Wrap"
+                           AcceptsReturn="True"/>
+                </Grid>
+                <Button Classes="win95" Content="Test Connection"
+                        Command="{Binding TestConnectionCommand}"
+                        HorizontalAlignment="Left" Margin="8,4,0,0"/>
+              </StackPanel>
+            </Border>
+          </TabItem>
+
+          <!-- PAPER -->
+          <TabItem Header="Paper">
+            <Border Classes="win95-group">
+              <StackPanel>
+                <TextBlock Text="Configured paper sizes (Letter, Legal, 11x17 first-class)" FontWeight="Bold" Margin="0,0,0,8"/>
+                <ListBox Classes="win95" Height="220"
+                         ItemsSource="{Binding ActiveDevice.PaperSizes}">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock>
+                        <Run Text="{Binding Name}"/>
+                        <Run Text=" — "/>
+                        <Run Text="{Binding WidthMm, StringFormat={}{0:F1} mm}"/>
+                        <Run Text=" × "/>
+                        <Run Text="{Binding HeightMm, StringFormat={}{0:F1} mm}"/>
+                      </TextBlock>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </StackPanel>
+            </Border>
+          </TabItem>
+
+          <!-- CALIBRATION -->
+          <TabItem Header="Calibration">
+            <Border Classes="win95-group">
+              <StackPanel Spacing="8">
+                <TextBlock Text="Physical calibration (100 mm pattern)" FontWeight="Bold"/>
+                <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto" Margin="8,0">
+                  <TextBlock Text="scale_x:" Classes="win95-label"/>
+                  <TextBox Grid.Column="1" Classes="win95"
+                           Text="{Binding ActiveDevice.Calibration.ScaleX}"/>
+                  <TextBlock Grid.Row="1" Text="scale_y:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <TextBox Grid.Row="1" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
+                           Text="{Binding ActiveDevice.Calibration.ScaleY}"/>
+                  <TextBlock Grid.Row="2" Text="Measured X mm:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <TextBox Grid.Row="2" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
+                           Text="{Binding CalibrationMeasuredX}"/>
+                  <TextBlock Grid.Row="3" Text="Measured Y mm:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <TextBox Grid.Row="3" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
+                           Text="{Binding CalibrationMeasuredY}"/>
+                </Grid>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="8,4,0,0">
+                  <Button Classes="win95" Content="Generate Pattern…"
+                          Command="{Binding GenerateCalibrationPatternCommand}"/>
+                  <Button Classes="win95" Content="Apply Measured Values"
+                          Command="{Binding ApplyCalibrationCommand}"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </TabItem>
+
+          <!-- PENS -->
+          <TabItem Header="Pens">
+            <Border Classes="win95-group">
+              <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+                  <TextBlock Text="Pen sort mode:" Classes="win95-label"/>
+                  <ComboBox Classes="win95" Width="160"
+                            ItemsSource="{Binding PenSortModes}"
+                            SelectedItem="{Binding ActiveDevice.PenSortMode}"/>
+                  <Image Source="avares://PNC1050.ControlPanel/Assets/Icons/pen16.png" Width="16" Height="16"
+                         RenderOptions.BitmapInterpolationMode="None"/>
+                </StackPanel>
+                <DataGrid Classes="win95" ItemsSource="{Binding ActiveDevice.Pens}"
+                          AutoGenerateColumns="False" IsReadOnly="False"
+                          CanUserResizeColumns="True" HeadersVisibility="Column">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="Pen" Binding="{Binding Number}" Width="50"/>
+                    <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*"/>
+                    <DataGridTextColumn Header="Width mm" Binding="{Binding WidthMm}" Width="80"/>
+                    <DataGridTextColumn Header="Color" Binding="{Binding Color}" Width="80"/>
+                    <DataGridCheckBoxColumn Header="On" Binding="{Binding Enabled}" Width="40"/>
+                  </DataGrid.Columns>
+                </DataGrid>
+              </DockPanel>
+            </Border>
+          </TabItem>
+
+          <!-- ADVANCED -->
+          <TabItem Header="Advanced">
+            <Border Classes="win95-group">
+              <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto" Margin="8">
+                <TextBlock Text="CAMM-GL mode:" Classes="win95-label"/>
+                <TextBox Grid.Column="1" Classes="win95" Text="{Binding ActiveDevice.CammGlMode}"/>
+                <TextBlock Grid.Row="1" Text="Curve tolerance mm:" Classes="win95-label" Margin="0,6,0,0"/>
+                <TextBox Grid.Row="1" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
+                         Text="{Binding ActiveDevice.CurveToleranceMm}"/>
+                <TextBlock Grid.Row="2" Text="Chunk bytes:" Classes="win95-label" Margin="0,6,0,0"/>
+                <TextBox Grid.Row="2" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
+                         Text="{Binding ActiveDevice.TransmissionChunkBytes}"/>
+                <TextBlock Grid.Row="3" Text="Timeout ms:" Classes="win95-label" Margin="0,6,0,0"/>
+                <TextBox Grid.Row="3" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
+                         Text="{Binding ActiveDevice.TransmissionTimeoutMs}"/>
+              </Grid>
+            </Border>
+          </TabItem>
+
+          <!-- QUEUE -->
+          <TabItem Header="Plot Queue">
+            <Border Classes="win95-group">
+              <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                  <Button Classes="win95" Content="Simulate Job" Command="{Binding SimulateQueuedJobCommand}"/>
+                  <Button Classes="win95" Content="Clear View" Command="{Binding ClearQueueCommand}"/>
+                </StackPanel>
+                <DataGrid Classes="win95" ItemsSource="{Binding QueueJobs}"
+                          AutoGenerateColumns="False" IsReadOnly="True"
+                          HeadersVisibility="Column">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn Header="Filename" Binding="{Binding FileName}" Width="*"/>
+                    <DataGridTextColumn Header="Layout" Binding="{Binding LayoutName}" Width="80"/>
+                    <DataGridTextColumn Header="Paper" Binding="{Binding PaperSize}" Width="70"/>
+                    <DataGridTextColumn Header="Scale" Binding="{Binding Scale}" Width="60"/>
+                    <DataGridTextColumn Header="Vectors" Binding="{Binding VectorCount}" Width="70"/>
+                    <DataGridTextColumn Header="Bytes" Binding="{Binding EstimatedPlotBytes}" Width="70"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+                  </DataGrid.Columns>
+                </DataGrid>
+              </DockPanel>
+            </Border>
+          </TabItem>
+
+          <!-- DIAGNOSTICS -->
+          <TabItem Header="Diagnostics">
+            <Border Classes="win95-group">
+              <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+                  <Image Source="avares://PNC1050.ControlPanel/Assets/Icons/diag16.png" Width="16" Height="16"
+                         RenderOptions.BitmapInterpolationMode="None"/>
+                  <Button Classes="win95" Content="Refresh" Command="{Binding RefreshDiagnosticsCommand}"/>
+                </StackPanel>
+                <Grid ColumnDefinitions="*,*" RowDefinitions="*">
+                  <TextBox Classes="win95" Text="{Binding DiagnosticsReport}" IsReadOnly="True"
+                           AcceptsReturn="True" TextWrapping="Wrap"/>
+                  <ListBox Grid.Column="1" Classes="win95" Margin="8,0,0,0"
+                           ItemsSource="{Binding LogLines}"/>
+                </Grid>
+              </DockPanel>
+            </Border>
+          </TabItem>
+        </TabControl>
+      </DockPanel>
+    </Panel>
+  </Border>
+</Window>

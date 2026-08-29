@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Period-correct Windows 95 system colors -->
+  <Color x:Key="Win95.ButtonFace">#C0C0C0</Color>
+  <Color x:Key="Win95.ButtonHighlight">#FFFFFF</Color>
+  <Color x:Key="Win95.ButtonShadow">#808080</Color>
+  <Color x:Key="Win95.ButtonDkShadow">#000000</Color>
+  <Color x:Key="Win95.Window">#FFFFFF</Color>
+  <Color x:Key="Win95.WindowText">#000000</Color>
+  <Color x:Key="Win95.GrayText">#808080</Color>
+  <Color x:Key="Win95.ActiveCaption">#000080</Color>
+  <Color x:Key="Win95.ActiveCaptionText">#FFFFFF</Color>
+  <Color x:Key="Win95.InactiveCaption">#808080</Color>
+  <Color x:Key="Win95.InactiveCaptionText">#C0C0C0</Color>
+  <Color x:Key="Win95.AppWorkspace">#808080</Color>
+  <Color x:Key="Win95.Desktop">#008080</Color>
+  <Color x:Key="Win95.Info">#FFFFE1</Color>
+  <Color x:Key="Win95.Highlight">#000080</Color>
+  <Color x:Key="Win95.HighlightText">#FFFFFF</Color>
+  <Color x:Key="Win95.Menu">#C0C0C0</Color>
+  <Color x:Key="Win95.HotTrack">#000080</Color>
+
+  <SolidColorBrush x:Key="Win95.ButtonFaceBrush" Color="{StaticResource Win95.ButtonFace}"/>
+  <SolidColorBrush x:Key="Win95.ButtonHighlightBrush" Color="{StaticResource Win95.ButtonHighlight}"/>
+  <SolidColorBrush x:Key="Win95.ButtonShadowBrush" Color="{StaticResource Win95.ButtonShadow}"/>
+  <SolidColorBrush x:Key="Win95.ButtonDkShadowBrush" Color="{StaticResource Win95.ButtonDkShadow}"/>
+  <SolidColorBrush x:Key="Win95.WindowBrush" Color="{StaticResource Win95.Window}"/>
+  <SolidColorBrush x:Key="Win95.WindowTextBrush" Color="{StaticResource Win95.WindowText}"/>
+  <SolidColorBrush x:Key="Win95.ActiveCaptionBrush" Color="{StaticResource Win95.ActiveCaption}"/>
+  <SolidColorBrush x:Key="Win95.ActiveCaptionTextBrush" Color="{StaticResource Win95.ActiveCaptionText}"/>
+  <SolidColorBrush x:Key="Win95.DesktopBrush" Color="{StaticResource Win95.Desktop}"/>
+  <SolidColorBrush x:Key="Win95.HighlightBrush" Color="{StaticResource Win95.Highlight}"/>
+  <SolidColorBrush x:Key="Win95.HighlightTextBrush" Color="{StaticResource Win95.HighlightText}"/>
+  <SolidColorBrush x:Key="Win95.InfoBrush" Color="{StaticResource Win95.Info}"/>
+  <SolidColorBrush x:Key="Win95.AppWorkspaceBrush" Color="{StaticResource Win95.AppWorkspace}"/>
+</ResourceDictionary>

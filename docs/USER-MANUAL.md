@@ -4,6 +4,17 @@
 
 Plot from **Civil 3D 2026** / **AutoCAD 2026** directly to a Roland **PNC-1050** over a **USB-to-RS-232C** adapter — no DWG conversion, no DOS, no VM, no manual CAMM-GL typing.
 
+## Control Panel (GUI)
+
+Launch **PNC-1050 Control Panel** (`PNC1050.ControlPanel.exe`) for a Windows 95-style UI:
+
+- Save / Test Connection / COM ports / calibration / pen table
+- Plot queue with live status
+- Diagnostics and communication log
+- Animated splash (hourglass + chunky progress bar)
+
+CLI utilities remain available for scripting and headless use.
+
 ## Workflow
 
 1. Install the driver package.

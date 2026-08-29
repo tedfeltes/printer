@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon></ApplicationIcon>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Models\" />
+    <AvaloniaResource Include="Assets\**" />
+    <AvaloniaResource Include="Themes\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.1" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.1.1" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.1" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PNC1050.Core\PNC1050.Core.csproj" />
+    <ProjectReference Include="..\PNC1050.Configuration\PNC1050.Configuration.csproj" />
+    <ProjectReference Include="..\PNC1050.Serial\PNC1050.Serial.csproj" />
+    <ProjectReference Include="..\PNC1050.Diagnostics\PNC1050.Diagnostics.csproj" />
+    <ProjectReference Include="..\PNC1050.Calibration\PNC1050.Calibration.csproj" />
+    <ProjectReference Include="..\PNC1050.CammGl3\PNC1050.CammGl3.csproj" />
+    <ProjectReference Include="..\PNC1050.Geometry\PNC1050.Geometry.csproj" />
+    <ProjectReference Include="..\PNC1050.Logging\PNC1050.Logging.csproj" />
+    <ProjectReference Include="..\PNC1050.MachineAbstraction\PNC1050.MachineAbstraction.csproj" />
+    <ProjectReference Include="..\PNC1050.Paper\PNC1050.Paper.csproj" />
+    <ProjectReference Include="..\PNC1050.Pens\PNC1050.Pens.csproj" />
+    <ProjectReference Include="..\PNC1050.PlotQueue\PNC1050.PlotQueue.csproj" />
+    <ProjectReference Include="..\PNC1050.Spooler\PNC1050.Spooler.csproj" />
+    <ProjectReference Include="..\PNC1050.AutodeskPlot\PNC1050.AutodeskPlot.csproj" />
+    <ProjectReference Include="..\PNC1050.Transform\PNC1050.Transform.csproj" />
+  </ItemGroup>
+</Project>

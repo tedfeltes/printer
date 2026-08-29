@@ -13,8 +13,13 @@ No manual DWG/PLT editing, DOS, VMs, or third-party Roland apps required.
 ```bash
 dotnet build PNC1050Driver.sln -c Release
 dotnet test  PNC1050Driver.sln -c Release
+dotnet run --project src/PNC1050.ControlPanel   # Win95-style configuration / queue GUI
 dotnet run --project src/PNC1050.Spooler -- --plot assets/test-drawings/PNC_TEST_01.plt --paper 11x17 --dry-run
 ```
+
+## Control Panel GUI
+
+`PNC1050.ControlPanel` is a dedicated **Windows 95-styled** configuration and plot-queue application (teal desktop chrome, navy title bar, 3D beveled buttons, pixel icons, splash marquee/progress). Tabs: General, Communication, Paper, Calibration, Pens, Advanced, Plot Queue, Diagnostics.
 
 ## Documentation
 

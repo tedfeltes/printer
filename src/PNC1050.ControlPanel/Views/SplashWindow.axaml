@@ -1,0 +1,59 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="PNC1050.ControlPanel.Views.SplashWindow"
+        Title="PNC-1050 Setup"
+        Width="420" Height="260"
+        WindowStartupLocation="CenterScreen"
+        WindowDecorations="None"
+        CanResize="False"
+        Background="#008080"
+        Topmost="True">
+  <Border Margin="8" Background="#C0C0C0" BorderBrush="#000000" BorderThickness="1">
+    <Panel>
+      <Border BorderBrush="#FFFFFF" BorderThickness="1,1,0,0"/>
+      <Border BorderBrush="#808080" BorderThickness="0,0,1,1"/>
+      <DockPanel Margin="2">
+        <!-- Title bar -->
+        <Border DockPanel.Dock="Top" Background="#000080" Height="20" Margin="0,0,0,4">
+          <DockPanel>
+            <Image Source="avares://PNC1050.ControlPanel/Assets/Icons/app16.png"
+                   Width="16" Height="16" Margin="2,0,4,0" DockPanel.Dock="Left"
+                   RenderOptions.BitmapInterpolationMode="None"/>
+            <TextBlock Text="PNC-1050 Control Panel"
+                       Foreground="White" FontSize="11" FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+          </DockPanel>
+        </Border>
+
+        <StackPanel Margin="16" Spacing="10">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Image x:Name="Hourglass" Source="avares://PNC1050.ControlPanel/Assets/Icons/wait16.png"
+                   Width="32" Height="32" RenderOptions.BitmapInterpolationMode="None"/>
+            <StackPanel>
+              <TextBlock Text="PNC-1050 Windows 95-Style Control Panel"
+                         FontSize="12" FontWeight="Bold"/>
+              <TextBlock Text="© 1995–2026 Plotter Systems Division"
+                         FontSize="11" Margin="0,4,0,0"/>
+              <TextBlock Text="Initializing driver modules…"
+                         FontSize="11" Margin="0,8,0,0" x:Name="StatusText"/>
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Classic chunky progress bar -->
+          <Border Height="18" Background="#FFFFFF">
+            <Panel>
+              <Border BorderBrush="#808080" BorderThickness="1,1,0,0"/>
+              <Border BorderBrush="#FFFFFF" BorderThickness="0,0,1,1"/>
+              <Canvas x:Name="ProgressCanvas" ClipToBounds="True" Margin="2">
+                <Border x:Name="ProgressBlocks" Height="12" Width="0" Background="#000080"/>
+              </Canvas>
+            </Panel>
+          </Border>
+
+          <TextBlock x:Name="Marquee" Text="■ ■ ■  Please wait  ■ ■ ■"
+                     FontSize="11" Foreground="#000080" HorizontalAlignment="Center"/>
+        </StackPanel>
+      </DockPanel>
+    </Panel>
+  </Border>
+</Window>
