@@ -17,6 +17,24 @@ public class SerialAndQueueTests
     }
 
     [Fact]
+    public void RolandPortString_Pnc1050_Default()
+    {
+        var p = RolandPortString.Parse(RolandPortString.Pnc1050Default);
+        Assert.Equal("", p.PreferredPort);
+        Assert.Equal(9600, p.BaudRate);
+        Assert.Equal("None", p.ParityName);
+        Assert.Equal(8, p.DataBits);
+        Assert.Equal("One", p.StopBitsName);
+        Assert.Equal(FlowControlMode.Hardware, p.FlowControl);
+
+        var s = new SerialSettings();
+        RolandPortString.ApplyTo(s, p);
+        Assert.Equal(9600, s.BaudRate);
+        Assert.Equal(FlowControlMode.Hardware, s.FlowControl);
+        Assert.Equal(System.IO.Ports.Parity.None, s.Parity);
+    }
+
+    [Fact]
     public async Task NullTransport_Captures_Bytes()
     {
         using var t = new NullSerialTransport();

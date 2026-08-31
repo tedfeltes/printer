@@ -4,22 +4,53 @@
 
 - Windows 11 64-bit
 - .NET 8 Desktop Runtime
-- USB-to-RS-232C adapter (RS-232C signaling)
+- USB-to-RS-232C adapter (RS-232C signaling, full handshake)
 - Roland PNC-1050
 - Autodesk Civil 3D 2026 and/or AutoCAD 2026 (for CTB/PC3 integration)
 
-## Install steps
+## Installer design
 
-1. Welcome
-2. License
-3. Install driver components (spooler, libraries)
-4. Install PNC-1050 device configuration (`.pc3` + plotter XML)
-5. Install PNC-1050.ctb (prompt if exists: Replace / Keep / PNC-1050-2.ctb)
-6. Install configuration, calibration, and diagnostics utilities
-7. Detect COM ports
-8. Configure PNC-1050 (baud 9600 8-N-1 Hardware)
-9. Test communication
-10. Finish — optionally start spooler at logon
+`Install-PNC1050.ps1` follows the same operational sequence as the classic
+Roland Driver Installer (`setup.ini` driven):
+
+1. Welcome  
+2. License  
+3. Resolve model from `setup.ini` `[ROLAND]` → section (`PNC1050`)  
+4. Read `Port`, `TimeOut`, `CopyFiles`, `DataSection` (`DriverFile` / `ConfigFile`)  
+5. Copy publish tree + `CopyFiles` payloads (including `@PNC1050.RPD` / INF / DCF)  
+6. Register plotter assets (PC3 / plotter XML) and CTB (Replace / Keep / AsCopy)  
+7. Enumerate **COM / LPT / USB** ports (`EnumPorts`)  
+8. Apply `Port=,9600,N,8,1,H` with **`SetDefaultCommConfig`** (Hardware handshake)  
+9. Write `%ProgramData%\PNC1050\devices.json`  
+10. Finish — Start Menu shortcut; optional spooler at logon / connection test  
+
+Canonical Port string (same as DCF / your installer parser):
+
+```text
+Port=,9600,N,8,1,H
+```
+
+| Field | Meaning |
+|-------|---------|
+| (empty) | Prefer any COM (installer prompts / auto-picks) |
+| 9600 | Baud |
+| N | Parity None (`O` Odd, else Even) |
+| 8 | Data bits |
+| 1 | Stop bits (`1.5` / `2` also accepted) |
+| H | Hardware flow (`X` = Xon/Xoff, else None) |
+
+`TimeOut=45` → serial read/write timeout 45×1000 ms (minimum 3000 ms).
+
+## Quick install
+
+```powershell
+# From repo (admin PowerShell)
+.\installer\Publish-Release.ps1
+.\installer\Install-PNC1050.ps1
+
+# Non-interactive example
+.\installer\Install-PNC1050.ps1 -NonInteractive -PortName COM5 -StartSpoolerAtLogon
+```
 
 ## Default paths
 
@@ -29,9 +60,17 @@
 | Spool | `%ProgramData%\PNC1050\spool` |
 | Logs | `%ProgramData%\PNC1050\logs` |
 | Binaries | `%ProgramFiles%\PNC1050\` |
+| Device refs | `%ProgramFiles%\PNC1050\device\` (RPD/INF/DCF copies) |
+| setup.ini | `%ProgramFiles%\PNC1050\setup.ini` |
 
 ## Uninstall
 
-Windows Settings → Apps → **PNC-1050 Windows 11 Native Plotting Driver** → Uninstall.
+```powershell
+.\installer\Uninstall-PNC1050.ps1
+.\installer\Uninstall-PNC1050.ps1 -RemoveSettings
+```
 
-The uninstaller removes binaries and the Windows service. It retains calibration JSON unless you choose Remove settings.
+Or: Windows Settings → Apps → **PNC-1050 Windows 11 Native Plotting Driver** → Uninstall.
+
+Calibration / devices.json are kept unless `-RemoveSettings` is used.
+COM defaults written by `SetDefaultCommConfig` remain until changed again.

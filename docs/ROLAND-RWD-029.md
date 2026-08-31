@@ -31,3 +31,6 @@ Binaries (`Setup.exe`, PE sections) are **not** reverse-engineered and are not p
 ## How this project differs
 
 RWD-029 is a legacy Windows print driver for CAMM-1 cutting. This solution is a **new** Windows 11 vector plot path for Civil 3D / AutoCAD 2026 (plot-to-file → spooler → CAMM-GL III Mode 2 over USB→RS-232C). We reuse **published device numbers and policies** from RWD-029 text, not the old installer or GDI driver binary.
+
+The PowerShell installer (`installer/setup.ini` + `Install-PNC1050.ps1`) mirrors the classic installer’s **operational** sequence: `[ROLAND]` model → `Port` / `TimeOut` / `CopyFiles` / `DataSection` → EnumPorts (COM/LPT/USB) → `SetDefaultCommConfig` for `,9600,N,8,1,H`.
+

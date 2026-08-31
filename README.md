@@ -21,6 +21,15 @@ dotnet run --project src/PNC1050.Spooler -- --plot assets/test-drawings/PNC_TEST
 
 `PNC1050.ControlPanel` is a dedicated **Windows 95-styled** configuration and plot-queue application (teal desktop chrome, navy title bar, 3D beveled buttons, pixel icons, splash marquee/progress). Tabs: General, Communication, Paper, Calibration, Pens, Advanced, Plot Queue, Diagnostics.
 
+## Install steps
+
+See [Installation](docs/INSTALLATION.md). The installer is `setup.ini`-driven (same flow as the classic Roland installer: Port / CopyFiles / EnumPorts / SetDefaultCommConfig).
+
+```powershell
+.\installer\Publish-Release.ps1
+.\installer\Install-PNC1050.ps1
+```
+
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
