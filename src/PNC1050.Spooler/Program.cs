@@ -14,6 +14,7 @@ var store = new ConfigurationStore();
 var config = store.Load();
 Directory.CreateDirectory(config.LogDirectory);
 Directory.CreateDirectory(config.SpoolDirectory);
+Directory.CreateDirectory(Path.Combine(config.SpoolDirectory, "PDF"));
 
 using var logger = new PlotLogger(config.LogDirectory);
 var queue = new PlotQueueService(logger);
@@ -24,7 +25,7 @@ if (args.Length >= 1 && args[0] is "--plot" or "-p")
 {
     if (args.Length < 2)
     {
-        Console.Error.WriteLine("Usage: PNC1050.Spooler --plot <file.plt> [--paper 11x17] [--portrait] [--dry-run]");
+        Console.Error.WriteLine("Usage: PNC1050.Spooler --plot <file.plt|file.pdf> [--paper 11x17] [--portrait] [--dry-run]");
         return 1;
     }
 
@@ -48,6 +49,7 @@ if (args.Length >= 1 && args[0] is "--plot" or "-p")
     var result = await pipeline.ProcessAsync(device, file, paper, orientation, dryRun: dryRun);
     Console.WriteLine(result.Success
         ? $"Plot OK — job {result.Job.Id}, {result.Job.EstimatedPlotBytes} bytes"
+          + (result.ArchivePdfPath is null ? "" : $", PDF {result.ArchivePdfPath}")
         : $"Plot FAILED — {result.Error}");
     return result.Success ? 0 : 3;
 }
@@ -57,7 +59,8 @@ if (args.Length >= 1 && args[0] is "--watch" or "-w")
     using var watcher = new SpoolWatcher(config.SpoolDirectory, pipeline, store, logger);
     watcher.Start();
     Console.WriteLine($"Watching spool folder: {config.SpoolDirectory}");
-    Console.WriteLine("Civil 3D should plot to the PNC-1050.pc3 (plot-to-file → this folder).");
+    Console.WriteLine("  .plt from Civil 3D → plot + archive PDF under spool\\PDF\\");
+    Console.WriteLine("  .pdf dropped in spool root → extract vectors and plot");
     Console.WriteLine("Press Ctrl+C to stop.");
     var exit = new TaskCompletionSource();
     Console.CancelKeyPress += (_, e) =>
@@ -71,9 +74,9 @@ if (args.Length >= 1 && args[0] is "--watch" or "-w")
 }
 
 Console.WriteLine("Commands:");
-Console.WriteLine("  --watch              Watch spool folder for Civil 3D plot jobs");
-Console.WriteLine("  --plot <file.plt>    Process a single HP-GL/PLT file");
-Console.WriteLine("    --paper 11x17      Paper size (Letter|Legal|11x17)");
-Console.WriteLine("    --portrait         Portrait orientation");
-Console.WriteLine("    --dry-run          Convert without opening COM port");
+Console.WriteLine("  --watch                    Watch spool folder for Civil 3D plot jobs");
+Console.WriteLine("  --plot <file.plt|file.pdf> Process HP-GL/PLT or vector PDF");
+Console.WriteLine("    --paper 11x17            Paper size (Letter|Legal|11x17|335x1600)");
+Console.WriteLine("    --portrait               Portrait orientation");
+Console.WriteLine("    --dry-run                Convert without opening COM port");
 return 0;

@@ -27,7 +27,20 @@ CLI utilities remain available for scripting and headless use.
    - Plot style table: **PNC-1050.ctb**
    - Paper: **11x17** (or Letter/Legal/custom)
 7. Plot.
-8. Measure a known distance; use Calibration Utility if needed.
+8. Spooler sends CAMM-GL to the machine **and** archives a vector PDF under  
+   `%ProgramData%\PNC1050\spool\PDF\<job>.pdf`.
+9. Measure a known distance; use Calibration Utility if needed.
+
+### Plotting someone else’s Civil 3D PDF
+
+Drop a **vector** PDF (Civil 3D / AutoCAD plot-to-PDF) into the **spool root**  
+(`%ProgramData%\PNC1050\spool\`, same folder as `.plt` files — **not** the `PDF\` archive subfolder).  
+The spooler extracts stroked paths and plots them. Raster-only PDFs are rejected.
+
+```powershell
+PNC1050.Spooler --plot C:\path\to\layout.pdf --paper 11x17
+```
+
 
 ## Configuration utility sections
 

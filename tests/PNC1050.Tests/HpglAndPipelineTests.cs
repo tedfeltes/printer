@@ -55,7 +55,33 @@ public class HpglAndPipelineTests
         Assert.Contains("IN;", result.CammGl3);
         Assert.Contains("PD", result.CammGl3);
         Assert.True(File.Exists(result.PreviewSvgPath));
+        Assert.False(string.IsNullOrEmpty(result.ArchivePdfPath));
+        Assert.True(File.Exists(result.ArchivePdfPath));
         Assert.Equal(PlotJobStatus.Completed, result.Job.Status);
+    }
+
+    [Fact]
+    public void Pdf_RoundTrip_Archive_Then_Parse()
+    {
+        var doc = new Geometry.VectorDocument();
+        doc.Add(new Geometry.LineEntity(new Core.Point2D(10, 10), new Core.Point2D(100, 10), 1));
+        doc.Add(new Geometry.LineEntity(new Core.Point2D(100, 10), new Core.Point2D(100, 80), 1));
+        doc.Add(new Geometry.PolylineEntity(new[]
+        {
+            new Core.Point2D(10, 10), new Core.Point2D(10, 80), new Core.Point2D(100, 80)
+        }, Closed: false, PenNumber: 2));
+
+        var dir = Path.Combine(Path.GetTempPath(), "pnc1050-tests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        var pdfPath = Path.Combine(dir, "roundtrip.pdf");
+        PlotPdfWriter.Write(doc, PaperCatalog.Tabloid11x17, pdfPath);
+        Assert.True(File.Exists(pdfPath));
+
+        var parsed = new PdfVectorParser().ParseFile(pdfPath);
+        Assert.True(parsed.Entities.Count >= 2);
+        var bb = parsed.GetBoundingBox();
+        Assert.True(bb.Width > 50);
+        Assert.True(bb.Height > 40);
     }
 
     [Fact]

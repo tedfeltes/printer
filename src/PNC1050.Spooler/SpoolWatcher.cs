@@ -47,8 +47,17 @@ public sealed class SpoolWatcher : IDisposable
     private async void OnCreated(object sender, FileSystemEventArgs e)
     {
         var ext = Path.GetExtension(e.FullPath).ToLowerInvariant();
-        if (ext is not (".plt" or ".hpgl" or ".hgl"))
+        if (ext is not (".plt" or ".hpgl" or ".hgl" or ".pdf"))
             return;
+
+        // Ignore our own PDF archives under spool/PDF/ — those are outputs from PLT jobs.
+        // To plot a PDF, drop it in the spool root (same folder as .plt files).
+        var parentName = Path.GetFileName(Path.GetDirectoryName(e.FullPath));
+        if (ext == ".pdf" && string.Equals(parentName, "PDF", StringComparison.OrdinalIgnoreCase))
+        {
+            _logger.Info($"Skipping archive PDF (drop plottable PDFs in spool root): {e.Name}");
+            return;
+        }
 
         lock (_inFlight)
         {

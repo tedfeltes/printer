@@ -56,8 +56,12 @@ public sealed class PlotPipeline
             _logger.Info($"Preparing plot: {plotFilePath}");
 
             var pens = new PenManager(device.Pens);
-            var parser = new HpglParser(pens);
-            var document = parser.ParseFile(plotFilePath);
+            var ext = Path.GetExtension(plotFilePath).ToLowerInvariant();
+            VectorDocument document = ext switch
+            {
+                ".pdf" => new PdfVectorParser(pens).ParseFile(plotFilePath),
+                _ => new HpglParser(pens).ParseFile(plotFilePath)
+            };
             job.VectorCount = document.EstimateVectorCount();
 
             var paperDto = device.PaperSizes.FirstOrDefault(p =>
@@ -155,7 +159,19 @@ public sealed class PlotPipeline
 
             var previewSvg = PlotPreviewBuilder.BuildSvg(penSorted, paper);
             var previewPath = Path.ChangeExtension(plotFilePath, ".preview.svg");
+            // Keep SVG previews next to source; avoid writing into PDF/ archive folder.
+            if (string.Equals(Path.GetFileName(Path.GetDirectoryName(plotFilePath)), "PDF", StringComparison.OrdinalIgnoreCase))
+                previewPath = Path.Combine(Path.GetDirectoryName(Path.GetDirectoryName(plotFilePath))!,
+                    Path.GetFileNameWithoutExtension(plotFilePath) + ".preview.svg");
             await File.WriteAllTextAsync(previewPath, previewSvg, cancellationToken).ConfigureAwait(false);
+
+            string? archivePdfPath = null;
+            if (ext is not ".pdf")
+            {
+                archivePdfPath = PlotPdfWriter.GetArchivePath(plotFilePath);
+                PlotPdfWriter.Write(penSorted, paper, archivePdfPath);
+                _logger.Info($"Archived vector PDF: {archivePdfPath}");
+            }
 
             device.Serial.ChunkSizeBytes = device.TransmissionChunkBytes;
             device.Serial.WriteTimeoutMs = device.TransmissionTimeoutMs;
@@ -188,6 +204,7 @@ public sealed class PlotPipeline
                 Job = job,
                 CammGl3 = camm,
                 PreviewSvgPath = previewPath,
+                ArchivePdfPath = archivePdfPath,
                 Success = true
             };
         }
@@ -211,6 +228,8 @@ public sealed class PlotResult
     public PlotJob Job { get; init; } = new();
     public string? CammGl3 { get; init; }
     public string? PreviewSvgPath { get; init; }
+    /// <summary>Vector PDF written under spool/PDF/ when the source was HP-GL/PLT.</summary>
+    public string? ArchivePdfPath { get; init; }
     public bool Success { get; init; }
     public string? Error { get; init; }
 }

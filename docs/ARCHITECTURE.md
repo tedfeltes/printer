@@ -15,17 +15,20 @@ Autodesk plotting subsystem (HP-GL/2 vector via PNC-1050.pc3)
         ▼
 PNC1050.Spooler (user-mode companion service)
         │
-        ├─ AutodeskPlotInterface (HP-GL parser)
+        ├─ AutodeskPlotInterface (HP-GL parser / PDF vector extract)
         ├─ VectorGeometryEngine
         ├─ CoordinateTransform + Calibration
         ├─ PenManager
         ├─ CAMMGL3Encoder (Mode 2)
         ├─ SerialTransport (USB-to-RS-232C COM port)
+        ├─ Archive vector PDF → spool\PDF\<job>.pdf
         ├─ PlotQueue / Diagnostics / Logging
         └─ Configuration (per-machine profiles)
         ▼
 Roland PNC-1050 (CAMM-GL III)
 ```
+
+Dropping a Civil 3D **vector PDF** into the spool root (not `PDF\`) also runs the same pipeline after path extraction.
 
 ## Why not a kernel printer driver?
 
