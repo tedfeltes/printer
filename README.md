@@ -34,6 +34,7 @@ See [Installation](docs/INSTALLATION.md). The installer is `setup.ini`-driven (s
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [CAMM-GL III protocol](docs/CAMM-GL3-PROTOCOL.md)
+- [Command / serial / pen / paper logic](docs/COMMAND-AND-SERIAL-LOGIC.md)
 - [Roland RWD-029 reference](docs/ROLAND-RWD-029.md) (official INF/RPD/README facts)
 - [CAMM-1 serial Port strings](docs/CAMM1-SERIAL-PORTS.md) (baud / handshake / per-model table)
 - [User manual](docs/USER-MANUAL.md)
