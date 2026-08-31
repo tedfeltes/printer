@@ -6,7 +6,12 @@ using PNC1050.Core;
 public enum FlowControlMode
 {
     None,
+    /// <summary>RTS/CTS + DTR (Roland RWD-029 / INF Port …,H). Required for PNC-1050.</summary>
     Hardware,
+    /// <summary>
+    /// Not supported for serial CAMM-1 class (Roland RWD-029 README). Kept for config
+    /// migration only — prefer <see cref="Hardware"/>.
+    /// </summary>
     XOnXOff
 }
 
@@ -23,6 +28,18 @@ public sealed class SerialSettings
     public int RetryCount { get; set; } = 3;
     public int ChunkSizeBytes { get; set; } = 256;
     public int InterChunkDelayMs { get; set; } = 5;
+
+    /// <summary>
+    /// Returns a warning when flow control is not the Roland-supported Hardware mode.
+    /// </summary>
+    public string? ValidateFlowControlPolicy()
+    {
+        if (FlowControl == FlowControlMode.XOnXOff && !DeviceConstants.XOnXOffSupported)
+            return "Xon/Xoff is not supported for PNC-1050 RS-232C (Roland RWD-029). Use Hardware (RTS/CTS).";
+        if (FlowControl == FlowControlMode.None)
+            return "No flow control risks buffer overruns on the PNC-1050. Prefer Hardware (RTS/CTS).";
+        return null;
+    }
 
     public void ApplyTo(SerialPort port)
     {

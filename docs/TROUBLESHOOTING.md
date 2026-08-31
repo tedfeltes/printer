@@ -35,6 +35,10 @@ Also verify panel serial settings match the driver (default 9600 8-N-1 HARDWIRE)
 
 ## Buffer / timeout errors
 
-- Use Hardware flow control.
+- Use **Hardware** flow control only (Roland RWD-029: Xon/Xoff is not supported for RS-232C CAMM-1).
 - Reduce transmission chunk size in Advanced settings.
 - Check for framing/parity mismatches (manual error 15).
+
+## Wrong orientation / mirrored plot
+
+- On the PNC-1050 panel, disable rotate and select **RO-0** (Roland RWD-029 README).

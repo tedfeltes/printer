@@ -1,0 +1,379 @@
+
+; NTPRINT.INF (for SUR)
+;
+; List of supported printers, manufacturers
+;
+
+[Version]
+Signature="$Windows NT$"
+Provider=%ROLAND%
+LayoutFile=layout.inf
+ClassGUID={4D36E979-E325-11CE-BFC1-08002BE10318}
+Class=Printer
+
+;
+; Manufacturer section.
+;
+; This section lists all of the manufacturers 
+; that we will display in the Dialog box
+;
+[Manufacturer]
+%ROLAND%=ROLAND
+
+;
+; Model sections. 
+; 
+; Each section here corresponds with an entry listed in the
+; [Manufacturer] section, above. The models will be displayed in the order
+; that they appear in the INF file.
+;
+
+[ROLAND]
+"Roland CAMM-1 CM-12" = CM12.RPD
+"Roland CAMM-1 CM-24" = PNC950.RPD
+"Roland CAMM-1 CX-12" = CM12.RPD
+"Roland CAMM-1 CX-24" = PNC950.RPD
+"Roland CAMM-1 CM-500" = PNC1860.RPD
+"Roland CAMM-1 CM-400" = CM400.RPD
+"Roland CAMM-1 CM-300" = CM300.RPD
+"Roland CX-500" = CX500.RPD,LPTENUM\RolandCX-5009310,USBPRINT\RolandCX-5009310,RolandCX-5009310,Roland_CX-500
+"Roland CX-400" = CX400.RPD,LPTENUM\RolandCX-4005343,USBPRINT\RolandCX-4005343,RolandCX-4005343,Roland_CX-400
+"Roland CX-300" = CX300.RPD,LPTENUM\RolandCX-30092F0,USBPRINT\RolandCX-30092F0,RolandCX-30092F0,Roland_CX-300
+"Roland CAMM-1 PNC-1000" = PNC1000.RPD
+"Roland CAMM-1 PNC-1000A" = PNC1000A.RPD
+"Roland CAMM-1 PNC-1050" = PNC1050.RPD
+"Roland CAMM-1 PNC-1100" = PNC1100.RPD
+"Roland CAMM-1 PNC-1200" = PNC1200.RPD
+"Roland CAMM-1 PNC-1210" = PNC1210.RPD
+"Roland CAMM-1 PNC-1410" = PNC1410.RPD
+"Roland CAMM-1 PNC-1410K" = PNC1410.RPD
+"Roland CAMM-1 PNC-1600" = PNC1600.RPD
+"Roland CAMM-1 PNC-1610" = PNC1610.RPD
+"Roland CAMM-1 PNC-1800" = PNC1800.RPD
+"Roland CAMM-1 PNC-1850" = PNC1850.RPD
+"Roland CAMM-1 PNC-1860" = PNC1860.RPD
+"Roland CAMM-1 PNC-1900" = PNC1900.RPD
+"Roland CAMM-1 PNC-1910" = PNC1910.RPD
+"Roland CAMM-1 PNC-900" = PNC900.RPD
+"Roland CAMM-1 PNC-910" = PNC910.RPD
+"Roland CAMM-1 PNC-950" = PNC950.RPD
+"Roland CAMM-1 PNC-960" = PNC950.RPD
+
+;
+; Installer Sections
+;
+; These sections control file installation, and reference all files that
+; need to be copied. The section name will be assumed to be the driver
+; file, unless there is an explicit DriverFile section listed.
+;
+
+[CX500.RPD]
+DelFiles=DEL_CX500.RPD
+CopyFiles=@CX500.RPD,@CX500.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = LPT
+
+[DEL_CX500.RPD]
+CX500.RPD
+CX500.BPD
+
+[CX400.RPD]
+DelFiles=DEL_CX400.RPD
+CopyFiles=@CX400.RPD,@CX400.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = LPT
+
+[DEL_CX400.RPD]
+CX400.RPD
+CX400.BPD
+
+[CX300.RPD]
+DelFiles=DEL_CX300.RPD
+CopyFiles=@CX300.RPD,@CX300.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = LPT
+
+[DEL_CX300.RPD]
+CX300.RPD
+CX300.BPD
+
+[CM12.RPD]
+DelFiles=DEL_CM12.RPD
+CopyFiles=@CM12.RPD,@CM12.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_CM12.RPD]
+CM12.RPD
+CM12.BPD
+
+[PNC1000.RPD]
+DelFiles=DEL_PNC1000.RPD
+CopyFiles=@PNC1000.RPD,@PNC1000.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC1000.RPD]
+PNC1000.RPD
+PNC1000.BPD
+
+[PNC1000A.RPD]
+DelFiles=DEL_PNC1000A.RPD
+CopyFiles=@PNC1000A.RPD,@PNC1000A.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC1000A.RPD]
+PNC1000A.RPD
+PNC1000A.BPD
+
+[PNC1050.RPD]
+DelFiles=DEL_PNC1050.RPD
+CopyFiles=@PNC1050.RPD,@PNC1050.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC1050.RPD]
+PNC1050.RPD
+PNC1050.BPD
+
+[PNC1100.RPD]
+DelFiles=DEL_PNC1100.RPD
+CopyFiles=@PNC1100.RPD,@PNC1100.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC1100.RPD]
+PNC1100.RPD
+PNC1100.BPD
+
+[PNC1200.RPD]
+DelFiles=DEL_PNC1200.RPD
+CopyFIles=@PNC1200.RPD,@PNC1200.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC1200.RPD]
+PNC1200.RPD
+PNC1200.BPD
+
+[PNC1210.RPD]
+DelFiles=DEL_PNC1210.RPD
+CopyFiles=@PNC1210.RPD,@PNC1210.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC1210.RPD]
+PNC1210.RPD
+PNC1210.BPD
+
+[PNC1410.RPD]
+DelFiles=DEL_PNC1410.RPD
+CopyFIles=@PNC1410.RPD,@PNC1410.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC1410.RPD]
+PNC1410.RPD
+PNC1410.BPD
+
+[PNC1600.RPD]
+DelFiles=DEL_PNC1600.RPD
+CopyFiles=@PNC1600.RPD,@PNC1600.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC1600.RPD]
+PNC1600.RPD
+PNC1600.BPD
+
+[PNC1610.RPD]
+DelFiles=DEL_PNC1610.RPD
+CopyFIles=@PNC1610.RPD,@PNC1610.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC1610.RPD]
+PNC1610.RPD
+PNC1610.BPD
+
+[PNC1800.RPD]
+DelFiles=DEL_PNC1800.RPD
+CopyFiles=@PNC1800.RPD,@PNC1800.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC1800.RPD]
+PNC1800.RPD
+PNC1800.BPD
+
+[PNC1850.RPD]
+DelFiles=DEL_PNC1850.RPD
+CopyFiles=@PNC1850.RPD,@PNC1850.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC1850.RPD]
+PNC1850.RPD
+PNC1850.BPD
+
+[PNC1860.RPD]
+DelFiles=DEL_PNC1860.RPD
+CopyFiles=@PNC1860.RPD,@PNC1860.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC1860.RPD]
+PNC1860.RPD
+PNC1860.BPD
+
+[PNC1900.RPD]
+DelFiles=DEL_PNC1900.RPD
+CopyFiles=@PNC1900.RPD,@PNC1900.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC1900.RPD]
+PNC1900.RPD
+PNC1900.BPD
+
+[PNC1910.RPD]
+DelFiles=DEL_PNC1910.RPD
+CopyFiles=@PNC1910.RPD,@PNC1910.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC1910.RPD]
+PNC1910.RPD
+PNC1910.BPD
+
+[PNC900.RPD]
+DelFiles=DEL_PNC900.RPD
+CopyFiles=@PNC900.RPD,@PNC900.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC900.RPD]
+PNC900.RPD
+PNC900.BPD
+
+[PNC910.RPD]
+DelFiles=DEL_PNC910.RPD
+CopyFiles=@PNC910.RPD,@PNC910.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC910.RPD]
+PNC910.RPD
+PNC910.BPD
+
+[PNC950.RPD]
+DelFiles=DEL_PNC950.RPD
+CopyFiles=@PNC950.RPD,@PNC950.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_PNC950.RPD]
+PNC950.RPD
+PNC950.BPD
+
+[CM300.RPD]
+DelFiles=DEL_CM300.RPD
+CopyFiles=@CM300.RPD,@CM300.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_CM300.RPD]
+CM300.RPD
+CM300.BPD
+
+[CM400.RPD]
+DelFiles=DEL_CM400.RPD
+CopyFiles=@CM400.RPD,@CM400.BPD,RDGCAMM1,RDGCOMMON
+DataSection=RDGPLT_DATA
+Port = ,9600,N,8,1,H
+
+[DEL_CM400.RPD]
+CM400.RPD
+CM400.BPD
+
+; Copy Sections
+;
+; Lists of files that are actually copied. These sections are referenced
+; from the installer sections, above. Only create a section if it contains
+; two or more files (if we only copy a single file, identify it in the
+; installer section, using the @filename notation) or if it's a color
+; profile (since the DestinationDirs can only handle sections, and not
+; individual files).
+;
+
+[RDGCAMM1]
+RDGCAMM1.DLL
+RDGCM1UI.DLL
+RDGCAMM1.HLP
+RDGCAM1J.HLP
+
+[RDGCOMMON]
+RDCOMMON.DLL
+
+;
+; Data Sections
+;
+; These sections contain data that is shared between devices.
+;
+
+[RDGPLT_DATA]
+DriverFile=RDGCAMM1.DLL
+ConfigFile=RDGCM1UI.DLL
+LanguageMonitor=%RDGCOMMON_LAN_MON%
+HelpFile=RDGCAMM1.HLP,RDGCAM1J.HLP
+NoTestPage=1
+
+;
+; Call SetupSetDirectoryId with 66000 to set the target directory at runtime
+; (depending on which environment drivers are getting installed)
+;
+
+[DestinationDirs]
+DEL_CX500.RPD=52,2
+DEL_CX400.RPD=52,2
+DEL_CX300.RPD=52,2
+DEL_CM12.RPD=52,2
+DEL_PNC1000.RPD=52,2
+DEL_PNC1000A.RPD=52,2
+DEL_PNC1050.RPD=52,2
+DEL_PNC1100.RPD=52,2
+DEL_PNC1200.RPD=52,2
+DEL_PNC1210.RPD=52,2
+DEL_PNC1410.RPD=52,2
+DEL_PNC1600.RPD=52,2
+DEL_PNC1610.RPD=52,2
+DEL_PNC1800.RPD=52,2
+DEL_PNC1850.RPD=52,2
+DEL_PNC1860.RPD=52,2
+DEL_PNC1900.RPD=52,2
+DEL_PNC1910.RPD=52,2
+DEL_PNC900.RPD=52,2
+DEL_PNC910.RPD=52,2
+DEL_PNC950.RPD=52,2
+DEL_CM300.RPD=52,2
+DEL_CM400.RPD=52,2
+DefaultDestDir=66000
+
+[SourceDisksNames]
+99="Roland Driver Disk",,,""
+
+[SourceDisksFiles]
+RDCOMMON.DLL=99
+
+;
+; Control Flags
+;
+[ControlFlags]
+ExcludeFromSelect = 2369
+;
+; Localizable Strings
+;
+[Strings]
+ROLAND="Roland"
+RDGCOMMON_LAN_MON="RDGCOMMON Language Monitor,RDCOMMON.DLL"

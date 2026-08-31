@@ -72,10 +72,13 @@ while (true)
             Console.Write($"Baud [{device.Serial.BaudRate}]: ");
             if (int.TryParse(Console.ReadLine(), out var baud)) device.Serial.BaudRate = baud;
 
-            Console.WriteLine("Flow control: 1=Hardware 2=XOnXOff 3=None");
+            Console.WriteLine("Flow control: 1=Hardware (required) 2=XOnXOff (unsupported) 3=None");
             Console.Write($"Choice [{(int)device.Serial.FlowControl + 1}]: ");
             if (int.TryParse(Console.ReadLine(), out var fc) && fc is >= 1 and <= 3)
                 device.Serial.FlowControl = (FlowControlMode)(fc - 1);
+            var flowWarn = device.Serial.ValidateFlowControlPolicy();
+            if (flowWarn is not null)
+                Console.WriteLine($"WARNING: {flowWarn}");
 
             device.Serial.DataBits = 8;
             device.Serial.Parity = Parity.None;

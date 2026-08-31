@@ -25,6 +25,7 @@ dotnet run --project src/PNC1050.Spooler -- --plot assets/test-drawings/PNC_TEST
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [CAMM-GL III protocol](docs/CAMM-GL3-PROTOCOL.md)
+- [Roland RWD-029 reference](docs/ROLAND-RWD-029.md) (official INF/RPD/README facts)
 - [User manual](docs/USER-MANUAL.md)
 - [Installation](docs/INSTALLATION.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)

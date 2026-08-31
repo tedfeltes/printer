@@ -7,6 +7,16 @@ namespace PNC1050.Tests;
 public class SerialAndQueueTests
 {
     [Fact]
+    public void FlowControl_Policy_Warns_On_XOnXOff()
+    {
+        var ok = new SerialSettings { FlowControl = FlowControlMode.Hardware };
+        Assert.Null(ok.ValidateFlowControlPolicy());
+
+        var bad = new SerialSettings { FlowControl = FlowControlMode.XOnXOff };
+        Assert.Contains("not supported", bad.ValidateFlowControlPolicy());
+    }
+
+    [Fact]
     public async Task NullTransport_Captures_Bytes()
     {
         using var t = new NullSerialTransport();

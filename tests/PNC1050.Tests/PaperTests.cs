@@ -6,6 +6,21 @@ namespace PNC1050.Tests;
 public class PaperTests
 {
     [Fact]
+    public void Roland_Default_335x1600_From_RWD029()
+    {
+        var paper = PaperCatalog.RolandDefault;
+        Assert.Equal("335x1600", paper.Name);
+        Assert.Equal(DeviceConstants.OfficialDefaultPageWidthMm, paper.WidthMm, 3);
+        Assert.Equal(DeviceConstants.OfficialDefaultPageLengthMm, paper.HeightMm, 3);
+        Assert.Equal(0, paper.MarginLeftMm);
+        Assert.Equal(0, paper.MarginRightMm);
+        Assert.Equal(0, paper.MarginTopMm);
+        Assert.Equal(0, paper.MarginBottomMm);
+        paper.ValidateAgainstDevice();
+        Assert.Same(PaperCatalog.RolandDefault, PaperCatalog.StandardSizes[0]);
+    }
+
+    [Fact]
     public void Letter_Legal_Custom()
     {
         Assert.Equal(Units.InchesToMm(8.5), PaperCatalog.Letter.WidthMm, 3);

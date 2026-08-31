@@ -7,3 +7,5 @@ publish/
 *.log
 .idea/
 *.preview.svg
+# Local vendor package downloads (reference text is copied into assets/roland-rwd-029/)
+gdrive-source/

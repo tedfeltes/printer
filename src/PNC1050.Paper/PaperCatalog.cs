@@ -4,6 +4,20 @@ using PNC1050.Core;
 
 public static class PaperCatalog
 {
+    /// <summary>
+    /// Official Roland RWD-029 default page (*PageSize 335.0x1600.0, *HWMargins 0 0 0 0).
+    /// </summary>
+    public static PaperSize RolandDefault { get; } = new()
+    {
+        Name = "335x1600",
+        WidthMm = DeviceConstants.OfficialDefaultPageWidthMm,
+        HeightMm = DeviceConstants.OfficialDefaultPageLengthMm,
+        MarginLeftMm = 0,
+        MarginRightMm = 0,
+        MarginTopMm = 0,
+        MarginBottomMm = 0
+    };
+
     public static PaperSize Letter { get; } = new()
     {
         Name = "Letter",
@@ -36,7 +50,7 @@ public static class PaperCatalog
 
     public static IReadOnlyList<PaperSize> StandardSizes { get; } = new[]
     {
-        Letter, Legal, Tabloid11x17, MaxWidthRoll
+        RolandDefault, Letter, Legal, Tabloid11x17, MaxWidthRoll
     };
 
     public static PaperSize CreateCustom(string name, double widthMm, double lengthMm) => new()
