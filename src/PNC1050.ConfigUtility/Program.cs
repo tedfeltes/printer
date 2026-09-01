@@ -61,18 +61,34 @@ while (true)
 
         case "4":
             if (device is null) { Console.WriteLine("No device."); break; }
-            var ports = SerialTransport.ListAvailablePorts();
-            Console.WriteLine("Available COM ports:");
-            if (ports.Length == 0) Console.WriteLine("  (none detected — connect USB-to-RS-232C adapter)");
-            foreach (var p in ports) Console.WriteLine($"  {p}");
-            Console.Write($"Port [{device.Serial.PortName}]: ");
-            var port = Console.ReadLine()?.Trim();
-            if (!string.IsNullOrWhiteSpace(port)) device.Serial.PortName = port;
+            Console.WriteLine("Transport: 1=LocalSerial 2=TcpRaw");
+            Console.Write($"Choice [{(device.Serial.Transport == TransportMode.TcpRaw ? 2 : 1)}]: ");
+            if (int.TryParse(Console.ReadLine(), out var tm) && tm is 1 or 2)
+                device.Serial.Transport = tm == 2 ? TransportMode.TcpRaw : TransportMode.LocalSerial;
+
+            if (device.Serial.Transport == TransportMode.TcpRaw)
+            {
+                Console.Write($"TCP host [{device.Serial.TcpHost}]: ");
+                var host = Console.ReadLine()?.Trim();
+                if (!string.IsNullOrWhiteSpace(host)) device.Serial.TcpHost = host;
+                Console.Write($"TCP port [{device.Serial.TcpPort}]: ");
+                if (int.TryParse(Console.ReadLine(), out var tp)) device.Serial.TcpPort = tp;
+            }
+            else
+            {
+                var ports = SerialTransport.ListAvailablePorts();
+                Console.WriteLine("Available COM ports:");
+                if (ports.Length == 0) Console.WriteLine("  (none detected — connect USB-to-RS-232C adapter)");
+                foreach (var p in ports) Console.WriteLine($"  {p}");
+                Console.Write($"Port [{device.Serial.PortName}]: ");
+                var port = Console.ReadLine()?.Trim();
+                if (!string.IsNullOrWhiteSpace(port)) device.Serial.PortName = port;
+            }
 
             Console.Write($"Baud [{device.Serial.BaudRate}]: ");
             if (int.TryParse(Console.ReadLine(), out var baud)) device.Serial.BaudRate = baud;
 
-            Console.WriteLine("Flow control: 1=Hardware (required) 2=XOnXOff (unsupported) 3=None");
+            Console.WriteLine("Flow control: 1=Hardware (required on COM/bridge) 2=XOnXOff (unsupported) 3=None");
             Console.Write($"Choice [{(int)device.Serial.FlowControl + 1}]: ");
             if (int.TryParse(Console.ReadLine(), out var fc) && fc is >= 1 and <= 3)
                 device.Serial.FlowControl = (FlowControlMode)(fc - 1);
@@ -86,19 +102,14 @@ while (true)
 
             Console.WriteLine();
             Console.WriteLine("PNC-1050 Connection Test");
-            Console.WriteLine($"COM Port: {device.Serial.PortName}");
-            Console.WriteLine($"Baud: {device.Serial.BaudRate}");
-            Console.WriteLine("Data: 8");
-            Console.WriteLine("Parity: None");
-            Console.WriteLine("Stop: 1");
-            Console.WriteLine($"Flow Control: {device.Serial.FlowControl}");
+            Console.WriteLine(device.Serial.Describe());
             Console.Write("[TEST CONNECTION] Run now? (y/N): ");
             if (string.Equals(Console.ReadLine()?.Trim(), "y", StringComparison.OrdinalIgnoreCase))
             {
                 using var logger = new PlotLogger();
                 try
                 {
-                    using var transport = new SerialTransport(device.Serial, logger);
+                    using var transport = TransportFactory.Create(device.Serial, logger);
                     var result = await transport.TestConnectionAsync();
                     Console.WriteLine(result);
                 }

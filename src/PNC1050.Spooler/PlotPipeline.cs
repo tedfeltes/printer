@@ -177,9 +177,7 @@ public sealed class PlotPipeline
             device.Serial.WriteTimeoutMs = device.TransmissionTimeoutMs;
             device.Serial.ReadTimeoutMs = device.TransmissionTimeoutMs;
 
-            ISerialTransport transport = dryRun
-                ? new NullSerialTransport(device.Serial, _logger)
-                : new SerialTransport(device.Serial, _logger);
+            ISerialTransport transport = TransportFactory.Create(device.Serial, _logger, dryRun);
 
             var progress = new Progress<TransmissionProgress>(p => _diagnostics.ObserveProgress(p));
 

@@ -17,6 +17,52 @@ public class SerialAndQueueTests
     }
 
     [Fact]
+    public async Task TcpRaw_RoundTrip_Through_Loopback_Listener()
+    {
+        var listener = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0);
+        listener.Start();
+        var port = ((System.Net.IPEndPoint)listener.LocalEndpoint).Port;
+        var received = new MemoryStream();
+        var session = Task.Run(async () =>
+        {
+            using var client = await listener.AcceptTcpClientAsync();
+            await using var stream = client.GetStream();
+            var buf = new byte[256];
+            var n = await stream.ReadAsync(buf);
+            received.Write(buf, 0, n);
+        });
+
+        var settings = new SerialSettings
+        {
+            Transport = TransportMode.TcpRaw,
+            TcpHost = "127.0.0.1",
+            TcpPort = port,
+            ChunkSizeBytes = 64,
+            InterChunkDelayMs = 0,
+            RetryCount = 1
+        };
+        await using var transport = new TcpSerialTransport(settings);
+        await transport.OpenAsync();
+        await transport.WriteControlledAsync("IN;PU0,0;PD10,0;PU;");
+        await transport.CloseAsync();
+        await session;
+        listener.Stop();
+
+        Assert.Equal("IN;PU0,0;PD10,0;PU;", System.Text.Encoding.ASCII.GetString(received.ToArray()));
+    }
+
+    [Fact]
+    public void TransportFactory_Selects_TcpRaw()
+    {
+        var t = TransportFactory.Create(new SerialSettings { Transport = TransportMode.TcpRaw });
+        Assert.IsType<TcpSerialTransport>(t);
+        t.Dispose();
+        var s = TransportFactory.Create(new SerialSettings { Transport = TransportMode.LocalSerial, PortName = "COM9" });
+        Assert.IsType<SerialTransport>(s);
+        s.Dispose();
+    }
+
+    [Fact]
     public void RolandPortString_Pnc1050_Default()
     {
         var p = RolandPortString.Parse(RolandPortString.Pnc1050Default);

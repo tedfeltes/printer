@@ -173,7 +173,7 @@
                   <TextBox Grid.Row="2" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
                            Text="{Binding ActiveDevice.Model}" IsReadOnly="True"/>
                   <TextBlock Grid.Row="3" Text="Connection:" Classes="win95-label" Margin="0,6,0,0"/>
-                  <TextBlock Grid.Row="3" Grid.Column="1" Text="USB-to-RS-232C (COM port)" Margin="0,6,0,0"/>
+                  <TextBlock Grid.Row="3" Grid.Column="1" Text="Local COM or TcpRaw network bridge" Margin="0,6,0,0"/>
                 </Grid>
                 <Button Classes="win95" Content="Add Device…" Command="{Binding AddDeviceCommand}"
                         HorizontalAlignment="Left" Margin="8,8,0,0"/>
@@ -186,29 +186,41 @@
             <Border Classes="win95-group">
               <StackPanel Spacing="8">
                 <TextBlock Text="PNC-1050 Connection" FontWeight="Bold"/>
-                <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="8,0">
-                  <TextBlock Text="COM Port:" Classes="win95-label"/>
-                  <DockPanel Grid.Column="1">
+                <Grid ColumnDefinitions="130,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" Margin="8,0">
+                  <TextBlock Text="Transport:" Classes="win95-label"/>
+                  <ComboBox Grid.Column="1" Classes="win95"
+                            ItemsSource="{Binding TransportModes}"
+                            SelectedItem="{Binding ActiveDevice.Serial.Transport}"/>
+                  <TextBlock Grid.Row="1" Text="COM Port:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <DockPanel Grid.Row="1" Grid.Column="1" Margin="0,6,0,0">
                     <Button DockPanel.Dock="Right" Classes="win95" Content="Refresh"
                             Command="{Binding RefreshPortsCommand}" Margin="4,0,0,0"/>
                     <ComboBox Classes="win95" ItemsSource="{Binding AvailablePorts}"
                               SelectedItem="{Binding ActiveDevice.Serial.PortName}"
                               IsEditable="True" HorizontalAlignment="Stretch"/>
                   </DockPanel>
-                  <TextBlock Grid.Row="1" Text="Baud:" Classes="win95-label" Margin="0,6,0,0"/>
-                  <TextBox Grid.Row="1" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
+                  <TextBlock Grid.Row="2" Text="TCP Host:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <TextBox Grid.Row="2" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
+                           Text="{Binding ActiveDevice.Serial.TcpHost}"/>
+                  <TextBlock Grid.Row="3" Text="TCP Port:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <TextBox Grid.Row="3" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
+                           Text="{Binding ActiveDevice.Serial.TcpPort}"/>
+                  <TextBlock Grid.Row="4" Text="Baud:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <TextBox Grid.Row="4" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
                            Text="{Binding ActiveDevice.Serial.BaudRate}"/>
-                  <TextBlock Grid.Row="2" Text="Data / Parity / Stop:" Classes="win95-label" Margin="0,6,0,0"/>
-                  <TextBlock Grid.Row="2" Grid.Column="1" Text="8 / None / 1" Margin="0,6,0,0"/>
-                  <TextBlock Grid.Row="3" Text="Flow Control:" Classes="win95-label" Margin="0,6,0,0"/>
-                  <ComboBox Grid.Row="3" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
+                  <TextBlock Grid.Row="5" Text="Data / Parity / Stop:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <TextBlock Grid.Row="5" Grid.Column="1" Text="8 / None / 1  (applied on COM / bridge)" Margin="0,6,0,0"/>
+                  <TextBlock Grid.Row="6" Text="Flow Control:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <ComboBox Grid.Row="6" Grid.Column="1" Classes="win95" Margin="0,6,0,0"
                             ItemsSource="{Binding FlowModes}"
                             SelectedItem="{Binding ActiveDevice.Serial.FlowControl}"/>
-                  <TextBlock Grid.Row="4" Text="Result:" Classes="win95-label" Margin="0,6,0,0"/>
-                  <TextBox Grid.Row="4" Grid.Column="1" Classes="win95" Margin="0,6,0,0" Height="60"
+                  <TextBlock Grid.Row="7" Text="Result:" Classes="win95-label" Margin="0,6,0,0"/>
+                  <TextBox Grid.Row="7" Grid.Column="1" Classes="win95" Margin="0,6,0,0" Height="60"
                            Text="{Binding ConnectionResult}" IsReadOnly="True" TextWrapping="Wrap"
                            AcceptsReturn="True"/>
                 </Grid>
+                <TextBlock Text="TcpRaw: point at a serial device server or PNC1050.TcpSerialBridge on the machine with the USB adapter."
+                           TextWrapping="Wrap" Margin="8,0" Opacity="0.85"/>
                 <Button Classes="win95" Content="Test Connection"
                         Command="{Binding TestConnectionCommand}"
                         HorizontalAlignment="Left" Margin="8,4,0,0"/>

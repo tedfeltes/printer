@@ -41,6 +41,7 @@ public partial class MainViewModel : ViewModelBase
         AvailablePorts = new ObservableCollection<string>(SerialTransport.ListAvailablePorts());
         PenSortModes = Enum.GetValues<PenSortMode>();
         FlowModes = Enum.GetValues<FlowControlMode>();
+        TransportModes = Enum.GetValues<TransportMode>();
 
         ActiveDevice = _config.GetActiveDevice();
         StatusText = "Ready.";
@@ -56,6 +57,7 @@ public partial class MainViewModel : ViewModelBase
     public ObservableCollection<string> AvailablePorts { get; }
     public PenSortMode[] PenSortModes { get; }
     public FlowControlMode[] FlowModes { get; }
+    public TransportMode[] TransportModes { get; }
 
     [ObservableProperty] private DeviceProfile? _activeDevice;
     [ObservableProperty] private string _statusText = "";
@@ -121,7 +123,7 @@ public partial class MainViewModel : ViewModelBase
         StatusText = "Testing connection…";
         try
         {
-            using var transport = new SerialTransport(ActiveDevice.Serial, _logger);
+            using var transport = TransportFactory.Create(ActiveDevice.Serial, _logger);
             ConnectionResult = await transport.TestConnectionAsync();
             StatusText = ConnectionResult;
             AppendLog(ConnectionResult);

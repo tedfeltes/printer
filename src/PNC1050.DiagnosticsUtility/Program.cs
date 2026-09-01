@@ -38,7 +38,7 @@ switch (choice)
     {
         try
         {
-            using var transport = new SerialTransport(device.Serial, logger);
+            using var transport = TransportFactory.Create(device.Serial, logger);
             var msg = await transport.TestConnectionAsync();
             Console.WriteLine(msg);
             var snap = diagnostics.Capture(transport, "Connected");

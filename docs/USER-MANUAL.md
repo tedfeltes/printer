@@ -20,8 +20,12 @@ CLI utilities remain available for scripting and headless use.
 1. Install the driver package.
 2. Connect USB-to-RS-232C adapter (true RS-232C levels).
 3. Connect serial cable to PNC-1050; power on; load paper; select **Pen** mode (pens 1–8).
-4. Run **PNC-1050 Driver Configuration** → choose COM port → **Test Connection**.
+4. Run **PNC-1050 Control Panel** → Communication:
+   - **LocalSerial** + COM port, or
+   - **TcpRaw** to an office bridge / serial device server (see [TCP-SERIAL-BRIDGE](TCP-SERIAL-BRIDGE.md))
+   → **Test Connection**.
 5. Start **PNC1050 Spooler** (Watch mode) — or install it as a Windows service.
+   If using TcpRaw, run **PNC1050.TcpSerialBridge** on the PC that has the USB–RS-232 adapter.
 6. Open Civil 3D 2026 → Page Setup:
    - Printer/Plotter: **PNC-1050**
    - Plot style table: **PNC-1050.ctb**

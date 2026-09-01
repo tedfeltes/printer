@@ -37,6 +37,7 @@ See [Installation](docs/INSTALLATION.md). The installer is `setup.ini`-driven (s
 - [Command / serial / pen / paper logic](docs/COMMAND-AND-SERIAL-LOGIC.md)
 - [Roland RWD-029 reference](docs/ROLAND-RWD-029.md) (official INF/RPD/README facts)
 - [CAMM-1 serial Port strings](docs/CAMM1-SERIAL-PORTS.md) (baud / handshake / per-model table)
+- [TCP↔serial bridge](docs/TCP-SERIAL-BRIDGE.md) (office LAN / device server)
 - [User manual](docs/USER-MANUAL.md)
 - [Installation](docs/INSTALLATION.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)

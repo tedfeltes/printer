@@ -49,9 +49,7 @@ switch (choice)
             Console.Write("Dry-run only? (Y/n): ");
             var dry = !string.Equals(Console.ReadLine()?.Trim(), "n", StringComparison.OrdinalIgnoreCase);
             using var logger = new PlotLogger(config.LogDirectory);
-            ISerialTransport transport = dry
-                ? new NullSerialTransport(device.Serial, logger)
-                : new SerialTransport(device.Serial, logger);
+            ISerialTransport transport = TransportFactory.Create(device.Serial, logger, dryRun: dry);
             await transport.OpenAsync();
             await transport.WriteControlledAsync(camm);
             await transport.CloseAsync();

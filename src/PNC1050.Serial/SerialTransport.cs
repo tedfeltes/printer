@@ -1,6 +1,5 @@
 namespace PNC1050.Serial;
 
-using System.Diagnostics;
 using System.IO.Ports;
 using System.Text;
 using PNC1050.Core;
@@ -13,34 +12,26 @@ using PNC1050.Logging;
 public sealed class SerialTransport : ISerialTransport
 {
     private readonly PlotLogger _logger;
+    private readonly ControlledTransmission _tx;
     private SerialPort? _port;
-    private CancellationTokenSource? _jobCts;
-    private readonly object _pauseGate = new();
-    private bool _paused;
-    private bool _cancelRequested;
 
     public SerialTransport(SerialSettings settings, PlotLogger? logger = null)
     {
         Settings = settings;
         _logger = logger ?? new PlotLogger();
+        _tx = new ControlledTransmission(settings, _logger, settings.EndpointLabel, WriteSliceAsync);
     }
 
     public SerialSettings Settings { get; }
     public bool IsOpen => _port?.IsOpen == true;
-    public long BytesTransmitted { get; private set; }
-    public long BytesRemaining { get; private set; }
-    public string? CurrentCommandPreview { get; private set; }
-    public bool IsPaused
-    {
-        get { lock (_pauseGate) return _paused; }
-    }
+    public long BytesTransmitted => _tx.BytesTransmitted;
+    public long BytesRemaining => _tx.BytesRemaining;
+    public string? CurrentCommandPreview => _tx.CurrentCommandPreview;
+    public bool IsPaused => _tx.IsPaused;
 
     public Task OpenAsync(CancellationToken cancellationToken = default)
     {
-        if (string.IsNullOrWhiteSpace(Settings.PortName))
-            throw new PlotException(PlotErrorCode.InvalidSerialConfiguration,
-                "No COM port selected. Configure a USB-to-RS-232C COM port before plotting.");
-
+        Settings.ValidateForOpen();
         try
         {
             _port = new SerialPort();
@@ -51,9 +42,13 @@ public sealed class SerialTransport : ISerialTransport
             _logger.Info($"Opened {Settings.PortName}");
             return Task.CompletedTask;
         }
+        catch (PlotException)
+        {
+            throw;
+        }
         catch (Exception)
         {
-            throw UserFacingErrors.CommunicationFailed(Settings.PortName ?? "COMx");
+            throw UserFacingErrors.CommunicationFailed(Settings.EndpointLabel);
         }
     }
 
@@ -69,75 +64,16 @@ public sealed class SerialTransport : ISerialTransport
         return Task.CompletedTask;
     }
 
-    public Task WriteControlledAsync(string ascii, IProgress<TransmissionProgress>? progress = null, CancellationToken cancellationToken = default) =>
+    public Task WriteControlledAsync(string ascii, IProgress<TransmissionProgress>? progress = null,
+        CancellationToken cancellationToken = default) =>
         WriteControlledAsync(Encoding.ASCII.GetBytes(ascii), progress, cancellationToken);
 
-    public async Task WriteControlledAsync(byte[] data, IProgress<TransmissionProgress>? progress = null, CancellationToken cancellationToken = default)
+    public async Task WriteControlledAsync(byte[] data, IProgress<TransmissionProgress>? progress = null,
+        CancellationToken cancellationToken = default)
     {
         if (_port is null || !_port.IsOpen)
-            throw UserFacingErrors.CommunicationFailed(Settings.PortName);
-
-        _cancelRequested = false;
-        _jobCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        var token = _jobCts.Token;
-
-        BytesTransmitted = 0;
-        BytesRemaining = data.Length;
-        var sw = Stopwatch.StartNew();
-        var chunk = Math.Max(16, Settings.ChunkSizeBytes);
-
-        try
-        {
-            for (var offset = 0; offset < data.Length;)
-            {
-                token.ThrowIfCancellationRequested();
-                if (_cancelRequested)
-                    throw new PlotException(PlotErrorCode.JobCancelled, "Plot job was cancelled.");
-
-                WaitWhilePaused(token);
-
-                var len = Math.Min(chunk, data.Length - offset);
-                var slice = new byte[len];
-                Buffer.BlockCopy(data, offset, slice, 0, len);
-
-                CurrentCommandPreview = Encoding.ASCII.GetString(slice);
-                await WriteWithRetryAsync(slice, token).ConfigureAwait(false);
-
-                offset += len;
-                BytesTransmitted = offset;
-                BytesRemaining = data.Length - offset;
-
-                var rate = sw.Elapsed.TotalSeconds > 0 ? BytesTransmitted / sw.Elapsed.TotalSeconds : 0;
-                progress?.Report(new TransmissionProgress
-                {
-                    BytesTransmitted = BytesTransmitted,
-                    TotalBytes = data.Length,
-                    BytesPerSecond = rate,
-                    CurrentChunkPreview = CurrentCommandPreview
-                });
-
-                if (Settings.InterChunkDelayMs > 0)
-                    await Task.Delay(Settings.InterChunkDelayMs, token).ConfigureAwait(false);
-            }
-
-            _logger.Info($"Transmission complete: {BytesTransmitted} bytes");
-        }
-        catch (OperationCanceledException) when (_cancelRequested)
-        {
-            throw new PlotException(PlotErrorCode.JobCancelled, "Plot job was cancelled.");
-        }
-        catch (TimeoutException)
-        {
-            throw UserFacingErrors.Timeout(Settings.PortName);
-        }
-        catch (PlotException)
-        {
-            throw;
-        }
-        catch (Exception)
-        {
-            throw UserFacingErrors.CommunicationFailed(Settings.PortName);
-        }
+            throw UserFacingErrors.CommunicationFailed(Settings.EndpointLabel);
+        await _tx.WriteAsync(data, progress, cancellationToken).ConfigureAwait(false);
     }
 
     public async Task<string> TestConnectionAsync(CancellationToken cancellationToken = default)
@@ -145,11 +81,8 @@ public sealed class SerialTransport : ISerialTransport
         await OpenAsync(cancellationToken).ConfigureAwait(false);
         try
         {
-            // Send Initialize (IN;) — documented Mode 2 command. Presence of an open RTS/CTS
-            // port with successful write indicates adapter path is alive. Physical OI; query
-            // may be used when the device echoes identification.
             var init = Encoding.ASCII.GetBytes("IN;");
-            await WriteWithRetryAsync(init, cancellationToken).ConfigureAwait(false);
+            await WriteSliceAsync(init, cancellationToken).ConfigureAwait(false);
             _logger.Info("PNC-1050 initialization sent");
             return $"PNC-1050 detected on {Settings.PortName} ({Settings.Describe()}).";
         }
@@ -159,24 +92,9 @@ public sealed class SerialTransport : ISerialTransport
         }
     }
 
-    public void Pause()
-    {
-        lock (_pauseGate) _paused = true;
-        _logger.Info("Transmission paused");
-    }
-
-    public void Resume()
-    {
-        lock (_pauseGate) _paused = false;
-        _logger.Info("Transmission resumed");
-    }
-
-    public void Cancel()
-    {
-        _cancelRequested = true;
-        _jobCts?.Cancel();
-        _logger.Warning("Transmission cancel requested");
-    }
+    public void Pause() => _tx.Pause();
+    public void Resume() => _tx.Resume();
+    public void Cancel() => _tx.Cancel();
 
     public static string[] ListAvailablePorts()
     {
@@ -184,38 +102,11 @@ public sealed class SerialTransport : ISerialTransport
         catch { return Array.Empty<string>(); }
     }
 
-    private async Task WriteWithRetryAsync(byte[] slice, CancellationToken token)
-    {
-        Exception? last = null;
-        for (var attempt = 1; attempt <= Settings.RetryCount; attempt++)
+    private Task WriteSliceAsync(byte[] slice, CancellationToken token) =>
+        Task.Run(() =>
         {
-            try
-            {
-                await Task.Run(() => _port!.Write(slice, 0, slice.Length), token).ConfigureAwait(false);
-                return;
-            }
-            catch (Exception ex) when (attempt < Settings.RetryCount)
-            {
-                last = ex;
-                _logger.Warning($"Write retry {attempt}/{Settings.RetryCount}: {ex.Message}");
-                await Task.Delay(50 * attempt, token).ConfigureAwait(false);
-            }
-        }
-        throw last ?? new IOException("Serial write failed.");
-    }
-
-    private void WaitWhilePaused(CancellationToken token)
-    {
-        while (true)
-        {
-            lock (_pauseGate)
-            {
-                if (!_paused) return;
-            }
-            token.ThrowIfCancellationRequested();
-            Thread.Sleep(50);
-        }
-    }
+            _port!.Write(slice, 0, slice.Length);
+        }, token);
 
     public async ValueTask DisposeAsync()
     {
@@ -225,7 +116,7 @@ public sealed class SerialTransport : ISerialTransport
 
     public void Dispose()
     {
-        _jobCts?.Dispose();
+        _tx.DisposeCts();
         _port?.Dispose();
     }
 }
