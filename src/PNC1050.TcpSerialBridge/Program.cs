@@ -122,11 +122,11 @@ return 0;
 
 static async Task HandleClientAsync(TcpClient client, SerialSettings serialTemplate, PlotLogger logger, CancellationToken appToken)
 {
-    await using var clientDispose = client;
+    using var clientDispose = client;
     SerialPort? port = null;
     try
     {
-        await using var net = client.GetStream();
+        using var net = client.GetStream();
         port = new SerialPort();
         serialTemplate.ApplyTo(port);
         port.Open();
