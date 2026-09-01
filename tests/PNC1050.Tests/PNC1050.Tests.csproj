@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\PNC1050.Core\PNC1050.Core.csproj" />
+    <ProjectReference Include="..\..\src\PNC1050.Geometry\PNC1050.Geometry.csproj" />
+    <ProjectReference Include="..\..\src\PNC1050.Transform\PNC1050.Transform.csproj" />
+    <ProjectReference Include="..\..\src\PNC1050.Calibration\PNC1050.Calibration.csproj" />
+    <ProjectReference Include="..\..\src\PNC1050.Pens\PNC1050.Pens.csproj" />
+    <ProjectReference Include="..\..\src\PNC1050.CammGl3\PNC1050.CammGl3.csproj" />
+    <ProjectReference Include="..\..\src\PNC1050.Serial\PNC1050.Serial.csproj" />
+    <ProjectReference Include="..\..\src\PNC1050.PlotQueue\PNC1050.PlotQueue.csproj" />
+    <ProjectReference Include="..\..\src\PNC1050.Configuration\PNC1050.Configuration.csproj" />
+    <ProjectReference Include="..\..\src\PNC1050.AutodeskPlot\PNC1050.AutodeskPlot.csproj" />
+    <ProjectReference Include="..\..\src\PNC1050.MachineAbstraction\PNC1050.MachineAbstraction.csproj" />
+    <ProjectReference Include="..\..\src\PNC1050.Paper\PNC1050.Paper.csproj" />
+    <ProjectReference Include="..\..\src\PNC1050.Logging\PNC1050.Logging.csproj" />
+    <ProjectReference Include="..\..\src\PNC1050.Spooler\PNC1050.Spooler.csproj" />
+  </ItemGroup>
+
+</Project>

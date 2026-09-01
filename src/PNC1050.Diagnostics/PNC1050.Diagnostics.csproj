@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\PNC1050.Core\PNC1050.Core.csproj" />
+    <ProjectReference Include="..\PNC1050.Serial\PNC1050.Serial.csproj" />
+    <ProjectReference Include="..\PNC1050.Logging\PNC1050.Logging.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PlotterConfiguration name="PNC-1050" model="ROLAND PNC-1050" vendor="PNC1050Driver">
+  <Description>Windows 11 native vector plotting path for Roland PNC-1050 via USB-to-RS-232C</Description>
+  <Output type="PlotToFile" directory="%ProgramData%\PNC1050\spool" extension=".plt" format="HPGL2"/>
+  <DeviceLimits maxWidthMm="335" maxLengthMm="24998" resolutionMm="0.025"/>
+  <PaperSizes>
+    <Paper name="Letter" widthIn="8.5" heightIn="11"/>
+    <Paper name="Legal" widthIn="8.5" heightIn="14"/>
+    <Paper name="11x17" widthIn="11" heightIn="17" firstClass="true"/>
+  </PaperSizes>
+  <DefaultPlotStyle>PNC-1050.ctb</DefaultPlotStyle>
+</PlotterConfiguration>

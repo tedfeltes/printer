@@ -1,0 +1,155 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:PNC1050.ControlPanel.Controls">
+
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{StaticResource Win95.ButtonFaceBrush}"/>
+    <Setter Property="FontFamily" Value="Tahoma, 'MS Sans Serif', 'Microsoft Sans Serif', sans-serif"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="Foreground" Value="{StaticResource Win95.WindowTextBrush}"/>
+  </Style>
+
+  <!-- Raised bevel button (classic Win95) -->
+  <Style Selector="Button.win95">
+    <Setter Property="Background" Value="{StaticResource Win95.ButtonFaceBrush}"/>
+    <Setter Property="Foreground" Value="{StaticResource Win95.WindowTextBrush}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Padding" Value="12,3"/>
+    <Setter Property="MinHeight" Value="23"/>
+    <Setter Property="MinWidth" Value="75"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                Padding="{TemplateBinding Padding}">
+          <Border.BorderBrush>
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+              <GradientStop Offset="0" Color="#FFFFFF"/>
+              <GradientStop Offset="0.49" Color="#FFFFFF"/>
+              <GradientStop Offset="0.51" Color="#808080"/>
+              <GradientStop Offset="1" Color="#808080"/>
+            </LinearGradientBrush>
+          </Border.BorderBrush>
+          <!-- Outer raised frame via nested borders -->
+          <Panel>
+            <Border BorderBrush="#FFFFFF" BorderThickness="1,1,0,0"/>
+            <Border BorderBrush="#000000" BorderThickness="0,0,1,1"/>
+            <Border BorderBrush="#C0C0C0" BorderThickness="1" Margin="1"/>
+            <Border BorderBrush="#808080" BorderThickness="0,0,1,1" Margin="1"/>
+            <ContentPresenter Margin="2"
+                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"/>
+          </Panel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.win95:pointerover">
+    <Setter Property="Background" Value="#C0C0C0"/>
+  </Style>
+  <Style Selector="Button.win95:pressed">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="#C0C0C0" Padding="{TemplateBinding Padding}">
+          <Panel>
+            <Border BorderBrush="#000000" BorderThickness="1,1,0,0"/>
+            <Border BorderBrush="#FFFFFF" BorderThickness="0,0,1,1"/>
+            <Border BorderBrush="#808080" BorderThickness="1" Margin="1"/>
+            <ContentPresenter Margin="3,3,1,1"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Content="{TemplateBinding Content}"/>
+          </Panel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="TextBox.win95">
+    <Setter Property="Background" Value="{StaticResource Win95.WindowBrush}"/>
+    <Setter Property="Foreground" Value="{StaticResource Win95.WindowTextBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource Win95.ButtonShadowBrush}"/>
+    <Setter Property="BorderThickness" Value="2"/>
+    <Setter Property="Padding" Value="3,2"/>
+    <Setter Property="MinHeight" Value="21"/>
+  </Style>
+
+  <Style Selector="ComboBox.win95">
+    <Setter Property="Background" Value="{StaticResource Win95.WindowBrush}"/>
+    <Setter Property="Foreground" Value="{StaticResource Win95.WindowTextBrush}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="MinHeight" Value="21"/>
+    <Setter Property="Padding" Value="2"/>
+  </Style>
+
+  <Style Selector="TabControl.win95">
+    <Setter Property="Background" Value="{StaticResource Win95.ButtonFaceBrush}"/>
+    <Setter Property="Padding" Value="8"/>
+  </Style>
+  <Style Selector="TabItem.win95">
+    <Setter Property="FontFamily" Value="Tahoma, 'MS Sans Serif', sans-serif"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="Padding" Value="10,3"/>
+    <Setter Property="Background" Value="{StaticResource Win95.ButtonFaceBrush}"/>
+  </Style>
+
+  <Style Selector="ListBox.win95">
+    <Setter Property="Background" Value="{StaticResource Win95.WindowBrush}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource Win95.ButtonShadowBrush}"/>
+    <Setter Property="BorderThickness" Value="2"/>
+  </Style>
+
+  <Style Selector="DataGrid.win95">
+    <Setter Property="Background" Value="{StaticResource Win95.WindowBrush}"/>
+    <Setter Property="GridLinesVisibility" Value="All"/>
+    <Setter Property="BorderThickness" Value="2"/>
+    <Setter Property="BorderBrush" Value="{StaticResource Win95.ButtonShadowBrush}"/>
+    <Setter Property="RowBackground" Value="White"/>
+    <Setter Property="FontSize" Value="11"/>
+  </Style>
+
+  <Style Selector="CheckBox.win95 /template/ TextBlock#PART_ContentPresenter">
+    <Setter Property="FontSize" Value="11"/>
+  </Style>
+
+  <Style Selector="TextBlock.win95-label">
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="Margin" Value="0,0,6,0"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+
+  <Style Selector="Border.win95-group">
+    <Setter Property="BorderBrush" Value="{StaticResource Win95.ButtonShadowBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="8,12,8,8"/>
+    <Setter Property="Margin" Value="4"/>
+    <Setter Property="Background" Value="{StaticResource Win95.ButtonFaceBrush}"/>
+  </Style>
+
+  <Style Selector="Border.win95-sunken">
+    <Setter Property="Background" Value="{StaticResource Win95.ButtonFaceBrush}"/>
+  </Style>
+
+  <Style Selector="Border.win95-status">
+    <Setter Property="Background" Value="{StaticResource Win95.ButtonFaceBrush}"/>
+    <Setter Property="Padding" Value="2,1"/>
+    <Setter Property="Margin" Value="0,0,2,0"/>
+  </Style>
+
+  <Style Selector="Menu.win95">
+    <Setter Property="Background" Value="{StaticResource Win95.ButtonFaceBrush}"/>
+    <Setter Property="FontSize" Value="11"/>
+  </Style>
+
+  <Style Selector="ToolTip">
+    <Setter Property="Background" Value="{StaticResource Win95.InfoBrush}"/>
+    <Setter Property="Foreground" Value="Black"/>
+    <Setter Property="BorderBrush" Value="Black"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="4,2"/>
+    <Setter Property="FontSize" Value="11"/>
+  </Style>
+</Styles>

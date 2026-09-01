@@ -1,0 +1,39 @@
+{
+  "activeDeviceId": "default",
+  "devices": [
+    {
+      "id": "default",
+      "displayName": "PNC-1050",
+      "model": "ROLAND PNC-1050",
+      "maxPlotWidthMm": 335.0,
+      "maxPlotLengthMm": 24998.0,
+      "serial": {
+        "transport": "LocalSerial",
+        "portName": "",
+        "baudRate": 9600,
+        "dataBits": 8,
+        "parity": "None",
+        "stopBits": "One",
+        "flowControl": "Hardware",
+        "tcpHost": "127.0.0.1",
+        "tcpPort": 9100,
+        "readTimeoutMs": 3000,
+        "writeTimeoutMs": 3000,
+        "retryCount": 3,
+        "chunkSizeBytes": 256,
+        "interChunkDelayMs": 5
+      },
+      "calibration": {
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "offsetX": 0.0,
+        "offsetY": 0.0
+      },
+      "curveToleranceMm": 0.01,
+      "defaultToolSpeedCmPerSec": 10,
+      "cammGlMode": "Mode2",
+      "enableLogging": true,
+      "penSortMode": "ByNumber"
+    }
+  ]
+}

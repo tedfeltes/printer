@@ -1,0 +1,18 @@
+PNC-1050.ctb — Civil 3D / AutoCAD plot style table
+==================================================
+
+This package ships PNC-1050.ctb.map.json as the authoritative mapping specification.
+
+On a Windows 11 machine with Civil 3D 2026 installed, create/export the binary CTB:
+
+1. Open Civil 3D 2026.
+2. Command: STYLESMANAGER
+3. Create a new color-dependent table named PNC-1050.
+4. Apply mappings from PNC-1050.ctb.map.json (ACI color → pen number / lineweight).
+5. Save to the Plot Styles folder.
+6. The installer copies the finished PNC-1050.ctb into detected Autodesk plot-style directories.
+
+If PNC-1050.ctb already exists, the installer offers:
+  - Replace
+  - Keep existing
+  - Install as PNC-1050-2.ctb
